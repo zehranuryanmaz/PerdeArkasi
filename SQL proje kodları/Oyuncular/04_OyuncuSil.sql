@@ -1,8 +1,11 @@
+USE PERDEARKASI;
+GO
 
-CREATE PROCEDURE sp_OyuncuSil
+CREATE OR ALTER PROCEDURE sp_OyuncuSil
     @OyuncuID INT
 AS
 BEGIN
     DELETE FROM Oyuncular
     WHERE OyuncuID = @OyuncuID;
 END;
+GO

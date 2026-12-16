@@ -1,5 +1,7 @@
+USE PERDEARKASI;
+GO
 
-CREATE PROCEDURE sp_SeyirciEkle
+CREATE OR ALTER PROCEDURE sp_SeyirciEkle
     @Ad NVARCHAR(50),
     @Soyad NVARCHAR(50),
     @Telefon NVARCHAR(20),
@@ -11,3 +13,4 @@ BEGIN
     VALUES
     (@Ad, @Soyad, @Telefon, @Eposta);
 END;
+GO

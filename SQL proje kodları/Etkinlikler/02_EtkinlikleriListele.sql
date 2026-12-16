@@ -1,6 +1,9 @@
+USE PERDEARKASI;
+GO
 
-CREATE PROCEDURE sp_EtkinlikleriListele
+CREATE OR ALTER PROCEDURE sp_EtkinlikleriListele
 AS
 BEGIN
     SELECT * FROM Etkinlikler;
 END;
+GO

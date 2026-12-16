@@ -1,5 +1,7 @@
+USE PERDEARKASI;
+GO
 
-CREATE PROCEDURE sp_OyunEkle
+CREATE OR ALTER PROCEDURE sp_OyunEkle
     @OyunAdi NVARCHAR(100),
     @OyunTuru NVARCHAR(50),
     @Sure INT,
@@ -9,5 +11,4 @@ BEGIN
     INSERT INTO Oyunlar (OyunAdi, OyunTuru, Sure, Aciklama)
     VALUES (@OyunAdi, @OyunTuru, @Sure, @Aciklama);
 END;
-
-
+GO

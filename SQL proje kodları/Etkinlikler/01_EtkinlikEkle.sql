@@ -1,5 +1,7 @@
+USE PERDEARKASI;
+GO
 
-CREATE PROCEDURE sp_EtkinlikEkle
+CREATE OR ALTER PROCEDURE sp_EtkinlikEkle
     @OyunID INT,
     @SalonID INT,
     @Tarih DATETIME2,
@@ -11,3 +13,4 @@ BEGIN
     VALUES
     (@OyunID, @SalonID, @Tarih, @BiletFiyati);
 END;
+GO

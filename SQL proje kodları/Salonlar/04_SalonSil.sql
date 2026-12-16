@@ -1,8 +1,11 @@
+USE PERDEARKASI;
+GO
 
-CREATE PROCEDURE sp_SalonSil
+CREATE OR ALTER PROCEDURE sp_SalonSil
     @SalonID INT
 AS
 BEGIN
     DELETE FROM Salonlar
     WHERE SalonID = @SalonID;
 END;
+GO

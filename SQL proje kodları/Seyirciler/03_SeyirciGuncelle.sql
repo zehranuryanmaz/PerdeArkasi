@@ -1,5 +1,7 @@
+USE PERDEARKASI;
+GO
 
-CREATE PROCEDURE sp_SeyirciGuncelle
+CREATE OR ALTER PROCEDURE sp_SeyirciGuncelle
     @SeyirciID INT,
     @Ad NVARCHAR(50),
     @Soyad NVARCHAR(50),
@@ -15,3 +17,4 @@ BEGIN
         Eposta = @Eposta
     WHERE SeyirciID = @SeyirciID;
 END;
+GO

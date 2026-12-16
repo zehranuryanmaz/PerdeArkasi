@@ -1,6 +1,9 @@
-CREATE PROCEDURE sp_OyunlariListele
+USE PERDEARKASI;
+GO
+
+CREATE OR ALTER PROCEDURE sp_OyunlariListele
 AS
 BEGIN 
     SELECT * FROM Oyunlar;
 END;
-
+GO

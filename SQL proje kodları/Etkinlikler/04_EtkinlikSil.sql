@@ -1,8 +1,11 @@
+USE PERDEARKASI;
+GO
 
-CREATE PROCEDURE sp_EtkinlikSil
+CREATE OR ALTER PROCEDURE sp_EtkinlikSil
     @EtkinlikID INT
 AS
 BEGIN
     DELETE FROM Etkinlikler
     WHERE EtkinlikID = @EtkinlikID;
 END;
+GO

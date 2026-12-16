@@ -1,5 +1,7 @@
+USE PERDEARKASI;
+GO
 
-CREATE PROCEDURE sp_BiletEkle
+CREATE OR ALTER PROCEDURE sp_BiletEkle
     @EtkinlikID INT,
     @SeyirciID INT,
     @SiraNo INT,
@@ -13,3 +15,4 @@ BEGIN
     VALUES
     (@EtkinlikID, @SeyirciID, @SiraNo, @KoltukNo, @SatisTarihi, @Durum);
 END;
+GO

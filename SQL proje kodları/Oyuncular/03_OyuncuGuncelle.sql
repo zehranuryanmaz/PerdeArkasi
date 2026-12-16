@@ -1,5 +1,7 @@
+USE PERDEARKASI;
+GO
 
-CREATE PROCEDURE sp_OyuncuGuncelle
+CREATE OR ALTER PROCEDURE sp_OyuncuGuncelle
     @OyuncuID INT,
     @OyunID INT,
     @Ad NVARCHAR(50),
@@ -15,3 +17,4 @@ BEGIN
         Telefon = @Telefon
     WHERE OyuncuID = @OyuncuID;
 END;
+GO

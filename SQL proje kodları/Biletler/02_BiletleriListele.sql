@@ -1,6 +1,9 @@
+USE PERDEARKASI;
+GO
 
-CREATE PROCEDURE sp_BiletleriListele
+CREATE OR ALTER PROCEDURE sp_BiletleriListele
 AS
 BEGIN
     SELECT * FROM Biletler;
 END;
+GO

@@ -1,7 +1,7 @@
 USE PERDEARKASI;
 GO
 
-CREATE PROCEDURE dbo.sp_OyuncuEkle
+CREATE OR ALTER PROCEDURE dbo.sp_OyuncuEkle
     @OyunID INT,
     @Ad NVARCHAR(50),
     @Soyad NVARCHAR(50),

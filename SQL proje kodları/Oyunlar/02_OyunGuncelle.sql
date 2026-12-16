@@ -1,4 +1,7 @@
-CREATE PROCEDURE sp_OyunGuncelle
+USE PERDEARKASI;
+GO
+
+CREATE OR ALTER PROCEDURE sp_OyunGuncelle
   @OyunID INT,
   @OyunAdi NVARCHAR(100),
   @OyunTuru NVARCHAR(50),
@@ -14,3 +17,4 @@ BEGIN
        Aciklama = @Aciklama
     WHERE OyunID = @OyunID;
 END;
+GO

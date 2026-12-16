@@ -1,5 +1,7 @@
+USE PERDEARKASI;
+GO
 
-CREATE PROCEDURE sp_BiletGuncelle
+CREATE OR ALTER PROCEDURE sp_BiletGuncelle
     @BiletID INT,
     @EtkinlikID INT,
     @SeyirciID INT,
@@ -19,3 +21,4 @@ BEGIN
         Durum = @Durum
     WHERE BiletID = @BiletID;
 END;
+GO

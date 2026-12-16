@@ -1,9 +1,7 @@
-
-
 USE PERDEARKASI;
 GO
 
-ALTER PROCEDURE dbo.sp_EtkinlikGuncelle
+CREATE OR ALTER PROCEDURE dbo.sp_EtkinlikGuncelle
     @EtkinlikID INT,
     @OyunID INT,
     @SalonID INT,
