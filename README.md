@@ -33,7 +33,7 @@ Yanlış kullanıcı adı veya şifre girildiğinde SQL Server üzerinden doğru
 ![Hatalı Giriş Uyarısı](Ekran_Goruntuleri/02_hatali_sifre.png)
 
 ### Ana Sayfa (Yönetim Paneli)
-Doğru giriş yapıldıktan sonra açılan ana sayfada toplam oyun, etkinlik, oyuncu ve bilet sayıları ile yaklaşan etkinlikler listelenir.
+Doğru giriş yapıldıktan sonra açılan ana sayfada toplam oyun, etkinlik, oyuncu ve bilet sayıları ile yaklaşan etkinlikler listelenir. (Görüntü, demo veriler yüklendikten sonra alınmıştır.)
 
 ![Ana Sayfa](Ekran_Goruntuleri/03_ana_sayfa.png)
 
@@ -44,7 +44,7 @@ Doğru giriş yapıldıktan sonra açılan ana sayfada toplam oyun, etkinlik, oy
 
 ### Yönetim Ekranları (CRUD)
 
-Ana sayfadaki menü butonlarıyla açılan ekranlarda her tablo için listeleme, ekleme, güncelleme ve silme işlemleri ayrı butonlarla yapılır. Tüm işlemler SQL Server'daki stored procedure'ler üzerinden yürütülür; ekranlarda satır seçildiğinde alanlar otomatik doldurulur.
+Ana sayfadaki menü butonlarıyla açılan ekranlarda her tablo için listeleme, ekleme, güncelleme ve silme işlemleri ayrı butonlarla yapılır. Tüm işlemler SQL Server'daki stored procedure'ler üzerinden yürütülür; ekranlarda satır seçildiğinde alanlar otomatik doldurulur. Ekran görüntüleri demo veriler yüklendikten sonra alınmıştır.
 
 **Oyunlar** (`sp_OyunEkle`, `sp_OyunGuncelle`, `sp_OyunSil`, `sp_OyunlariListele`)
 
@@ -190,7 +190,7 @@ Her tablo için 4 CRUD işlemi (Ekle, Listele, Güncelle, Sil) olmak üzere topl
 1. `SQL proje kodları/00_VeritabaniKurulum.sql` dosyasını SSMS'te çalıştırın. Bu script `PERDEARKASI` veritabanını, 8 tabloyu, Primary Key ve Foreign Key yapılarını ve varsayılan yönetici hesabını oluşturur.
 2. `Biletler`, `Etkinlikler`, `Oyuncular`, `Oyunlar`, `Salonlar`, `Seyirciler` ve `Yonetici` klasörlerindeki stored procedure script'lerini çalıştırın. Script'ler `USE PERDEARKASI` ve `CREATE OR ALTER PROCEDURE` yapısında olduğu için mevcut veritabanında güvenle tekrar çalıştırılabilir.
 3. `Trigger`, `Views` ve `Index` klasörlerindeki script'leri sırasıyla çalıştırın. (Trigger script'lerinden `01_BiletSatisLoglari.sql` yalnızca log tablosu yoksa çalıştırılmalıdır; tablo kurulum script'inde zaten oluşturulmaktadır.)
-4. (İsteğe bağlı) `SQL proje kodları/PERDEARKASI_OYUNLAR.sql` dosyasını çalıştırarak örnek oyun kayıtlarını ekleyin.
+4. (İsteğe bağlı) `SQL proje kodları/PERDEARKASI_DEMO_VERILER.sql` dosyasını çalıştırarak demo verileri ekleyin (oyunlar, salonlar, oyuncular, seyirciler, etkinlikler ve biletler). Script tekrar çalıştırılabilir; mevcut kayıtları silmez, yalnızca eksik demo kayıtlarını ekler. Yalnızca örnek oyun kayıtları için `PERDEARKASI_OYUNLAR.sql` dosyası da kullanılabilir.
 5. `PerdeArkasi/App.config` içindeki `PerdeArkasiDB` bağlantı cümlesindeki sunucu adını kendi SQL Server örneğinize göre düzenleyin:
    ```xml
    Data Source=localhost\MSSQLSERVER02;Initial Catalog=PERDEARKASI;Integrated Security=True;TrustServerCertificate=True
@@ -200,6 +200,21 @@ Her tablo için 4 CRUD işlemi (Ekle, Listele, Güncelle, Sil) olmak üzere topl
    - Kullanıcı adı: `zehranuryanmaz`
    - Şifre: `150825`
 8. Veritabanı diyagramını SSMS'te `Veritabanı Diyagramları` altından görüntüleyebilir veya bu repodaki `Veritabani_Diyagrami.png` görseline bakabilirsiniz.
+
+## 🧪 Demo Veriler
+
+`SQL proje kodları/PERDEARKASI_DEMO_VERILER.sql` dosyası, ekranların dolu görünmesi için örnek kayıtlar ekler. Script **tekrar çalıştırılabilir (idempotent)** ve **mevcut kayıtları silmez**; yalnızca eksik olan demo kayıtlarını ekler. Biletler doğrudan `Biletler` tablosuna eklendiği için `trg_BiletSatisLogu` trigger'ı her bilet için otomatik olarak `Satış` logu oluşturur.
+
+| Tablo | Eklenen demo kayıtları |
+|---|---|
+| Oyunlar | 6 oyun: Romeo ve Juliet (Trajedi, 130 dk), Hastalık Hastası (Komedi, 105 dk), Ah Şu Gençler (Gençlik Komedisi, 85 dk), Küçük Prens (Çocuk Müzikal, 70 dk), Macbeth (Trajedi, 140 dk), Vatan Kurtaran Şaban (Komedi, 100 dk) |
+| Salonlar | 4 salon: Büyük Sahne (600), Stüdyo Sahne (180), Kara Kutu Sahne (120), Açık Hava Sahnesi (400) |
+| Oyuncular | 12 oyuncu: **Ozan Can Atacan, Elif Karakuş, Zilan Taşcı, Emir Bulutbeyaz, Emirhan Şimşek, Ezgi Kurt, Tuğsem Ercan** ile Deniz Aksoy, Selin Yıldız, Burak Demir, Melis Kaya, Caner Öztürk |
+| Seyirciler | 10 seyirci (telefon ve e-posta bilgileriyle) |
+| Etkinlikler | 13 etkinlik (Aralık 2026 – Mayıs 2027 tarihleri arasında, farklı oyun ve salonlarda) |
+| Biletler | 33 bilet (29 Satıldı, 4 Rezerve, 2 İptal) — 33 `Satış` logu |
+
+Script uygulandıktan sonra veritabanının genel durumu: **13 oyun, 6 salon, 19 oyuncu, 11 seyirci, 15 etkinlik, 35 bilet, 37 log** (bu sayılara daha önce eklenen kayıtlar da dahildir).
 
 ## 📂 Proje Yapısı
 
@@ -238,6 +253,7 @@ PerdeArkasi/
 │   └── Properties/
 └── SQL proje kodları/
     ├── 00_VeritabaniKurulum.sql
+    ├── PERDEARKASI_DEMO_VERILER.sql
     ├── PERDEARKASI_OYUNLAR.sql
     ├── PERDEARKASI_DÜZENLEME.sql
     ├── Biletler/        (01_BiletEkle, 02_BiletleriListele, 03_BiletGuncelle, 04_BiletSil, 05_BiletSatisLoglariniListele)
@@ -276,6 +292,7 @@ PerdeArkasi/
     - **Biletler** ekranında `BiletSatisLoglari` için ayrı tablo, **"Logları Yenile"** butonu ve ekleme/güncelleme/silme sonrası logların otomatik yenilenmesi; silme onayında `trg_BiletSilmeLogu` bilgisi
     - Yönetim ekranı kapatılınca ana sayfa sayaçlarının ve yaklaşan etkinliklerin yenilenmesi
   - Ekranlardaki tüm Ekle / Güncelle / Sil / Listele akışlarının otomatik test programıyla uçtan uca doğrulanması (26/26 adım başarılı)
+- Demo verileri (`PERDEARKASI_DEMO_VERILER.sql`): 6 oyun, 4 salon, 12 oyuncu, 10 seyirci, 13 etkinlik ve 33 bilet; tekrar çalıştırılabilir, mevcut kayıtları silmez
 - Ekran görüntüleri ve ayrıntılı README
 
 ## 🚧 Geliştirme Aşaması
@@ -283,7 +300,6 @@ Proje geliştirme süreci devam etmektedir. Sonraki aşamalarda planlananlar:
 
 - Ana sayfa sayımlarının ve listelerin stored procedure / view'lar üzerinden alınması
 - Özel sorguların raporlar ekranında gösterilmesi
-- Demo verileriyle ekranların doldurulması
 - Bilet güncellemelerinin de loglanması için UPDATE trigger eklenmesi (şu an yalnızca ekleme ve silme loglanır)
 
 ## 👩‍💻 Geliştirici
