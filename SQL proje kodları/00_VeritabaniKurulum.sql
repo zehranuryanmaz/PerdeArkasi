@@ -1,6 +1,7 @@
 -- ============================================================
 -- PerdeArkası Veritabanı Kurulum Scripti
--- Veritabanını, 6 tabloyu, Primary Key ve Foreign Key yapılarını oluşturur.
+-- Veritabanını, 6 ana tabloyu, bilet satış log tablosunu ve yönetici tablosunu,
+-- Primary Key ve Foreign Key yapılarıyla birlikte oluşturur.
 -- ============================================================
 
 IF DB_ID(N'PERDEARKASI') IS NULL
@@ -104,5 +105,50 @@ BEGIN
         CONSTRAINT FK_Biletler_Etkinlikler FOREIGN KEY (EtkinlikID) REFERENCES dbo.Etkinlikler (EtkinlikID),
         CONSTRAINT FK_Biletler_Seyirciler FOREIGN KEY (SeyirciID) REFERENCES dbo.Seyirciler (SeyirciID)
     );
+END;
+GO
+
+-- 7) BiletSatisLoglari
+-- Trigger'larin (trg_BiletSatisLogu, trg_BiletSilmeLogu) kayit yazdigi log tablosu.
+IF OBJECT_ID(N'dbo.BiletSatisLoglari', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.BiletSatisLoglari
+    (
+        LogID       INT IDENTITY(1,1) NOT NULL,
+        BiletID     INT               NOT NULL,
+        EtkinlikID  INT               NOT NULL,
+        SeyirciID   INT               NOT NULL,
+        SatisTarihi DATETIME2         NOT NULL,
+        Durum       NVARCHAR(20)      NOT NULL,
+        KayitTarihi DATETIME2         NULL
+            CONSTRAINT DF_BiletSatisLoglari_KayitTarihi DEFAULT SYSDATETIME(),
+        IslemTuru   NVARCHAR(20)      NOT NULL
+            CONSTRAINT DF_BiletSatisLoglari_IslemTuru DEFAULT N'Satış',
+        CONSTRAINT PK_BiletSatisLoglari PRIMARY KEY (LogID)
+    );
+END;
+GO
+
+-- 8) Yoneticiler (giris ekrani icin admin hesaplari)
+IF OBJECT_ID(N'dbo.Yoneticiler', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Yoneticiler
+    (
+        YoneticiID   INT IDENTITY(1,1) NOT NULL,
+        KullaniciAdi NVARCHAR(50)     NOT NULL,
+        SifreHash    VARBINARY(32)    NOT NULL,
+        Aktif        BIT              NOT NULL
+            CONSTRAINT DF_Yoneticiler_Aktif DEFAULT 1,
+        CONSTRAINT PK_Yoneticiler PRIMARY KEY (YoneticiID),
+        CONSTRAINT UQ_Yoneticiler_KullaniciAdi UNIQUE (KullaniciAdi)
+    );
+END;
+GO
+
+-- Varsayilan yonetici hesabi: zehranuryanmaz / 150825
+IF NOT EXISTS (SELECT 1 FROM dbo.Yoneticiler WHERE KullaniciAdi = N'zehranuryanmaz')
+BEGIN
+    INSERT INTO dbo.Yoneticiler (KullaniciAdi, SifreHash)
+    VALUES (N'zehranuryanmaz', HASHBYTES('SHA2_256', N'150825'));
 END;
 GO
