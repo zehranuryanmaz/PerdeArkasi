@@ -61,85 +61,49 @@ namespace PerdeArkasi
         }
         private void DashboardVerileriniGetir()
         {
-            string baglantiAdresi = ConfigurationManager
-                .ConnectionStrings["PerdeArkasiDB"].ConnectionString;
-
-            using (SqlConnection baglanti = new SqlConnection(baglantiAdresi))
+            try
             {
-                try
-                {
-                    baglanti.Open();
+                DataTable tablo = VeriErisim.TabloGetir("dbo.sp_AnaSayfaSayilari");
 
-                    string sorgu = @"
-                SELECT
-                (SELECT COUNT(*) FROM dbo.Oyunlar) AS OyunSayisi,
-                (SELECT COUNT(*) FROM dbo.Oyuncular) AS OyuncuSayisi,
-                (SELECT COUNT(*) FROM dbo.Etkinlikler) AS EtkinlikSayisi,
-                (SELECT COUNT(*) FROM dbo.Biletler) AS BiletSayisi";
-
-                    using (SqlCommand komut = new SqlCommand(sorgu, baglanti))
-                    using (SqlDataReader okuyucu = komut.ExecuteReader())
-                    {
-                        if (okuyucu.Read())
-                        {
-                            lblOyunSayi.Text = okuyucu["OyunSayisi"].ToString();
-                            lblOyuncuSayi.Text = okuyucu["OyuncuSayisi"].ToString();
-                            lblEtkinlikSayi.Text = okuyucu["EtkinlikSayisi"].ToString();
-                            lblBiletSayi.Text = okuyucu["BiletSayisi"].ToString();
-                        }
-                    }
-                }
-                catch (Exception ex)
+                if (tablo.Rows.Count > 0)
                 {
-                    MessageBox.Show("Dashboard verileri yüklenemedi: " + ex.Message);
+                    DataRow satir = tablo.Rows[0];
+                    lblOyunSayi.Text = satir["OyunSayisi"].ToString();
+                    lblOyuncuSayi.Text = satir["OyuncuSayisi"].ToString();
+                    lblEtkinlikSayi.Text = satir["EtkinlikSayisi"].ToString();
+                    lblBiletSayi.Text = satir["BiletSayisi"].ToString();
                 }
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Dashboard verileri yüklenemedi: " + VeriErisim.HataMesaji(ex));
+            }
         }
+
         private void YaklasanEtkinlikleriGetir()
         {
-            string baglantiAdresi = ConfigurationManager
-                .ConnectionStrings["PerdeArkasiDB"].ConnectionString;
-
-            using (SqlConnection baglanti = new SqlConnection(baglantiAdresi))
+            try
             {
-                try
+                DataTable tablo = VeriErisim.TabloGetir("dbo.sp_YaklasanEtkinlikleriGetir");
+
+                dgvYaklasanEtkinlikler.Rows.Clear();
+
+                foreach (DataRow satir in tablo.Rows)
                 {
-                    baglanti.Open();
-
-                    string sorgu = @"
-                SELECT
-                    O.OyunAdi,
-                    S.SalonAdi,
-                    E.Tarih,
-                    E.[BiletFiyatı]
-                FROM dbo.Etkinlikler E
-                INNER JOIN dbo.Oyunlar O ON E.OyunID = O.OyunID
-                INNER JOIN dbo.Salonlar S ON E.SalonID = S.SalonID
-                WHERE E.Tarih >= CAST(GETDATE() AS DATE)
-                ORDER BY E.Tarih ASC";
-
-                    using (SqlCommand komut = new SqlCommand(sorgu, baglanti))
-                    using (SqlDataReader okuyucu = komut.ExecuteReader())
-                    {
-                        dgvYaklasanEtkinlikler.Rows.Clear();
-
-                        while (okuyucu.Read())
-                        {
-                            dgvYaklasanEtkinlikler.Rows.Add(
-                                okuyucu["OyunAdi"].ToString(),
-                                okuyucu["SalonAdi"].ToString(),
-                                Convert.ToDateTime(okuyucu["Tarih"]).ToString("dd.MM.yyyy"),
-                                okuyucu["BiletFiyatı"].ToString() + " ₺"
-                            );
-                        }
-                    }
-                    dgvYaklasanEtkinlikler.ClearSelection();
-                    dgvYaklasanEtkinlikler.CurrentCell = null;
+                    dgvYaklasanEtkinlikler.Rows.Add(
+                        satir["OyunAdi"].ToString(),
+                        satir["SalonAdi"].ToString(),
+                        Convert.ToDateTime(satir["Tarih"]).ToString("dd.MM.yyyy"),
+                        satir["BiletFiyatı"].ToString() + " ₺"
+                    );
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Etkinlikler yüklenemedi: " + ex.Message);
-                }
+
+                dgvYaklasanEtkinlikler.ClearSelection();
+                dgvYaklasanEtkinlikler.CurrentCell = null;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Etkinlikler yüklenemedi: " + VeriErisim.HataMesaji(ex));
             }
         }
 

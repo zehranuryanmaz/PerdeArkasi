@@ -13,13 +13,13 @@ Tiyatro oyunları, salonlar, oyuncular, etkinlikler, seyirciler ve biletlerin te
 ## ✨ Özellikler
 
 - **Yönetici girişi:** `sp_YoneticiGiris` ile SQL Server'da doğrulama, SHA-256 hash'li şifre, onaylı çıkış
-- **Ana sayfa:** oyun, etkinlik, oyuncu ve bilet sayaçları; yaklaşan etkinlikler listesi
+- **Ana sayfa:** oyun, etkinlik, oyuncu ve bilet sayaçları (`sp_AnaSayfaSayilari`); yaklaşan etkinlikler listesi (`vw_YaklasanEtkinlikler` + `sp_YaklasanEtkinlikleriGetir`)
 - **6 yönetim ekranı:** Oyunlar, Salonlar, Oyuncular, Etkinlikler, Seyirciler, Biletler
   - Her ekranda ayrı **Ekle, Güncelle, Sil, Temizle, Yenile** butonları ve DataGridView
   - Satır seçilince alanların dolması, silme öncesi onay, zorunlu alan kontrolü
   - SQL hatalarının Türkçe mesajlarla gösterilmesi (yabancı anahtar, tekrar eden kayıt vb.)
 - **Biletler:** satış ve silme trigger'ları; `BiletSatisLoglari` tablosu ekranda ayrı grid olarak izlenir ("Logları Yenile")
-- **Veritabanı nesneleri:** 26 stored procedure, 2 trigger, 3 view, 6 index, 6 raporlama sorgusu
+- **Veritabanı nesneleri:** 28 stored procedure, 2 trigger, 4 view, 6 index, 6 raporlama sorgusu
 - **Demo veriler:** tekrar çalıştırılabilir `PERDEARKASI_DEMO_VERILER.sql` script'i
 - **Test:** tüm CRUD akışları otomatik testle doğrulandı (26/26 adım)
 
@@ -57,7 +57,7 @@ Görüntüler demo verilerle alınmıştır.
 
 **8 tablo:** `Oyunlar`, `Salonlar`, `Oyuncular`, `Etkinlikler`, `Seyirciler`, `Biletler`, `BiletSatisLoglari` (trigger logları), `Yoneticiler`.
 
-**Stored procedure'ler (26):**
+**Stored procedure'ler (28):**
 
 | Tablo | Ekle | Listele | Güncelle | Sil |
 |---|---|---|---|---|
@@ -68,10 +68,10 @@ Görüntüler demo verilerle alınmıştır.
 | Seyirciler | `sp_SeyirciEkle` | `sp_SeyircileriListele` | `sp_SeyirciGuncelle` | `sp_SeyirciSil` |
 | Biletler | `sp_BiletEkle` | `sp_BiletleriListele` | `sp_BiletGuncelle` | `sp_BiletSil` |
 
-Ek prosedürler: `sp_YoneticiGiris` (giriş), `sp_BiletSatisLoglariniListele` (bilet logları).
+Ek prosedürler: `sp_YoneticiGiris` (giriş), `sp_BiletSatisLoglariniListele` (bilet logları), `sp_AnaSayfaSayilari` (ana sayfa sayaçları), `sp_YaklasanEtkinlikleriGetir` (yaklaşan etkinlikler).
 
 - **Trigger'lar:** `trg_BiletSatisLogu` (bilet eklenince `Satış` logu), `trg_BiletSilmeLogu` (bilet silinince `Silme` logu)
-- **View'lar:** `vw_OyunOyuncuListesi`, `vw_EtkinlikSalonListesi`, `vw_BiletSeyirciListesi`
+- **View'lar:** `vw_OyunOyuncuListesi`, `vw_EtkinlikSalonListesi`, `vw_BiletSeyirciListesi`, `vw_YaklasanEtkinlikler`
 - **Index'ler (6):** `Biletler` (EtkinlikID, SeyirciID), `Etkinlikler` (Tarih, OyunID, SalonID), `Oyuncular` (OyunID)
 - **Raporlama sorguları (6):** `Özel Sorgular/` klasöründe (en çok satan oyunlar, etkinlik gelirleri, oyun kadrosu, salon doluluğu, tarih aralığı etkinlikleri, seyirci bilet geçmişi)
 
@@ -119,7 +119,7 @@ PerdeArkasi/
 │   └── Properties/
 ├── SQL proje kodları/
 │   ├── 00_VeritabaniKurulum.sql, PERDEARKASI_DEMO_VERILER.sql
-│   ├── Biletler/ Etkinlikler/ Oyuncular/ Oyunlar/ Salonlar/ Seyirciler/ Yonetici/   (stored procedure'ler)
+│   ├── AnaSayfa/ Biletler/ Etkinlikler/ Oyuncular/ Oyunlar/ Salonlar/ Seyirciler/ Yonetici/   (stored procedure'ler)
 │   └── Trigger/ Views/ Index/ Özel Sorgular/
 ├── Ekran_Goruntuleri/           10 ekran görüntüsü
 ├── Veritabani_Diyagrami.png
@@ -128,7 +128,6 @@ PerdeArkasi/
 
 ## 🚧 Planlananlar
 
-- Ana sayfa sayımlarının ve listelerinin stored procedure / view'lar üzerinden alınması
 - Özel sorgular için raporlar ekranı
 - Bilet güncellemelerinin de loglanması (UPDATE trigger)
 
