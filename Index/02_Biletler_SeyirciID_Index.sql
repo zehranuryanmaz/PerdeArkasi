@@ -1,0 +1,6 @@
+USE PERDEARKASI;
+GO
+
+CREATE NONCLUSTERED INDEX IX_Biletler_SeyirciID
+ON dbo.Biletler (SeyirciID);
+GO

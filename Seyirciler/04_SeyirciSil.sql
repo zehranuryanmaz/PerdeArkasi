@@ -1,0 +1,11 @@
+USE PERDEARKASI;
+GO
+
+CREATE OR ALTER PROCEDURE sp_SeyirciSil
+    @SeyirciID INT
+AS
+BEGIN
+    DELETE FROM Seyirciler
+    WHERE SeyirciID = @SeyirciID;
+END;
+GO
