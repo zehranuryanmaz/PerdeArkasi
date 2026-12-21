@@ -10,34 +10,135 @@ Tiyatro oyunları, salonlar, oyuncular, etkinlikler, seyirciler ve biletlerin te
 | Uygulama | C# – Windows Forms (.NET Framework 4.7.2) |
 | Araçlar | Visual Studio, MSBuild, Git & GitHub |
 
-## ✨ Özellikler
+## ✅ Proje Planı – Aşama Aşama Yapılanlar
 
-- **Yönetici girişi:** `sp_YoneticiGiris` ile SQL Server'da doğrulama, SHA-256 hash'li şifre, onaylı çıkış
-- **Ana sayfa:** oyun, etkinlik, oyuncu ve bilet sayaçları (`sp_AnaSayfaSayilari`); yaklaşan etkinlikler listesi (`vw_YaklasanEtkinlikler` + `sp_YaklasanEtkinlikleriGetir`)
-- **6 yönetim ekranı:** Oyunlar, Salonlar, Oyuncular, Etkinlikler, Seyirciler, Biletler
-  - Her ekranda ayrı **Ekle, Güncelle, Sil, Temizle, Yenile** butonları ve DataGridView
-  - Satır seçilince alanların dolması, silme öncesi onay, zorunlu alan kontrolü
-  - SQL hatalarının Türkçe mesajlarla gösterilmesi (yabancı anahtar, tekrar eden kayıt vb.)
-- **Biletler:** satış ve silme trigger'ları; `BiletSatisLoglari` tablosu ekranda ayrı grid olarak izlenir ("Logları Yenile")
-- **Veritabanı nesneleri:** 28 stored procedure, 2 trigger, 4 view, 6 index, 6 raporlama sorgusu
-- **Demo veriler:** tekrar çalıştırılabilir `PERDEARKASI_DEMO_VERILER.sql` script'i
-- **Test:** tüm CRUD akışları otomatik testle doğrulandı (26/26 adım)
+Tüm aşamalar tamamlandı ve her biri bittiği anda bu dosyaya **✅ Yapıldı** olarak görseliyle birlikte işlendi. **Durum: 12 / 12 tamamlandı** (son güncelleme: 22.12.2026).
 
-## 📸 Ekran Görüntüleri
+| # | Aşama | Durum |
+|---|---|---|
+| 1 | Veritabanı ve tablolar | ✅ Yapıldı |
+| 2 | Stored procedure'ler | ✅ Yapıldı |
+| 3 | Trigger'lar ve bilet logları | ✅ Yapıldı |
+| 4 | View'lar | ✅ Yapıldı |
+| 5 | Index'ler | ✅ Yapıldı |
+| 6 | Özel raporlama sorguları | ✅ Yapıldı |
+| 7 | Demo veriler | ✅ Yapıldı |
+| 8 | Yönetici girişi ve çıkış | ✅ Yapıldı |
+| 9 | Ana sayfa (sayaçlar ve yaklaşan etkinlikler) | ✅ Yapıldı |
+| 10 | Yönetim ekranları (6 CRUD formu) ve bilet log ekranı | ✅ Yapıldı |
+| 11 | Otomatik CRUD testleri (26/26) | ✅ Yapıldı |
+| 12 | Ana sayfanın stored procedure / view'a taşınması | ✅ Yapıldı |
 
-### Giriş ve Ana Sayfa
+![Veritabanı Nesneleri](Ekran_Goruntuleri/11_veritabani_nesneleri.png)
+
+### 1. Veritabanı ve Tablolar — ✅ Yapıldı
+
+- `SQL proje kodları/00_VeritabaniKurulum.sql` çalıştırıldı; `PERDEARKASI` veritabanı oluşturuldu.
+- **8 tablo:** `Oyunlar`, `Salonlar`, `Oyuncular`, `Etkinlikler`, `Seyirciler`, `Biletler`, `BiletSatisLoglari`, `Yoneticiler`.
+- **İlişkiler:** `Oyuncular → Oyunlar`; `Etkinlikler → Oyunlar, Salonlar`; `Biletler → Etkinlikler, Seyirciler`. `Yoneticiler.KullaniciAdi` benzersiz (UNIQUE) tanımlandı.
+- **Varsayılanlar:** `Yoneticiler.Aktif = 1`, `BiletSatisLoglari.IslemTuru = 'Satış'`, `BiletSatisLoglari.KayitTarihi = SYSDATETIME()`.
+- **Varsayılan yönetici:** `zehranuryanmaz` (şifre düz metin değil, SHA-256 hash olarak saklanır).
+
+![Veritabanı Diyagramı](Veritabani_Diyagrami.png)
+
+### 2. Stored Procedure'ler — ✅ Yapıldı
+
+6 tablo için 24 CRUD prosedürü (her tabloya Ekle / Listele / Güncelle / Sil) ve 4 ek prosedür olmak üzere toplam **28 stored procedure** oluşturuldu. Script'ler `CREATE OR ALTER PROCEDURE` yapısındadır; uygulamadaki tüm işlemler bu prosedürler üzerinden yürütülür.
+
+| Tablo | Ekle | Listele | Güncelle | Sil |
+|---|---|---|---|---|
+| Oyunlar | `sp_OyunEkle` | `sp_OyunlariListele` | `sp_OyunGuncelle` | `sp_OyunSil` |
+| Salonlar | `sp_SalonEkle` | `sp_SalonlariListele` | `sp_SalonGuncelle` | `sp_SalonSil` |
+| Oyuncular | `sp_OyuncuEkle` | `sp_OyunculariListele` | `sp_OyuncuGuncelle` | `sp_OyuncuSil` |
+| Etkinlikler | `sp_EtkinlikEkle` | `sp_EtkinlikleriListele` | `sp_EtkinlikGuncelle` | `sp_EtkinlikSil` |
+| Seyirciler | `sp_SeyirciEkle` | `sp_SeyircileriListele` | `sp_SeyirciGuncelle` | `sp_SeyirciSil` |
+| Biletler | `sp_BiletEkle` | `sp_BiletleriListele` | `sp_BiletGuncelle` | `sp_BiletSil` |
+
+Ek prosedürler: `sp_YoneticiGiris` (giriş), `sp_BiletSatisLoglariniListele` (bilet logları), `sp_AnaSayfaSayilari` (ana sayfa sayaçları), `sp_YaklasanEtkinlikleriGetir` (yaklaşan etkinlikler).
+
+### 3. Trigger'lar ve Bilet Logları — ✅ Yapıldı
+
+- `BiletSatisLoglari` tablosu: `LogID`, `BiletID`, `EtkinlikID`, `SeyirciID`, `SatisTarihi`, `Durum`, `KayitTarihi`, `IslemTuru`.
+- `trg_BiletSatisLogu` (`AFTER INSERT`): yeni bilet için `IslemTuru = 'Satış'` logu yazar.
+- `trg_BiletSilmeLogu` (`AFTER DELETE`): silinen bilet için `IslemTuru = 'Silme'` logu yazar.
+- `sp_BiletSatisLoglariniListele` logları listeler; uygulamada **Logları Yenile** butonuyla yenilenir.
+
+![Biletler ve Trigger Logları](Ekran_Goruntuleri/10_biletler.png)
+
+### 4. View'lar — ✅ Yapıldı
+
+| View | Açıklama |
+|---|---|
+| `vw_OyunOyuncuListesi` | Oyunlar ve kadrolarındaki oyuncular |
+| `vw_EtkinlikSalonListesi` | Etkinlikler ve salonları |
+| `vw_BiletSeyirciListesi` | Biletler ve seyirci bilgileri |
+| `vw_YaklasanEtkinlikler` | Bugün ve sonrasındaki etkinlikler (12. aşamada eklendi) |
+
+### 5. Index'ler — ✅ Yapıldı
+
+| Tablo | Index | Kolon |
+|---|---|---|
+| Biletler | `IX_Biletler_EtkinlikID` | `EtkinlikID` |
+| Biletler | `IX_Biletler_SeyirciID` | `SeyirciID` |
+| Etkinlikler | `IX_Etkinlikler_Tarih` | `Tarih` |
+| Etkinlikler | `IX_Etkinlikler_OyunID` | `OyunID` |
+| Etkinlikler | `IX_Etkinlikler_SalonID` | `SalonID` |
+| Oyuncular | `IX_Oyuncular_OyunID` | `OyunID` |
+
+### 6. Özel Raporlama Sorguları — ✅ Yapıldı
+
+`SQL proje kodları/Özel Sorgular/` klasöründe 6 raporlama sorgusu hazırlandı:
+
+| Dosya | Rapor |
+|---|---|
+| `01_EnCokBiletSatilanOyunlar.sql` | En çok bilet satılan oyunlar |
+| `02_EtkinlikBazindaGelir.sql` | Etkinlik bazında bilet sayısı ve toplam gelir |
+| `03_OyunOyuncuKadroListesi.sql` | Oyun–oyuncu kadro listesi |
+| `04_SalonDolulukOrani.sql` | Salon doluluk oranı (%) |
+| `05_TarihAraligindakiEtkinlikler.sql` | Belirli tarih aralığındaki etkinlikler |
+| `06_SeyirciBiletGecmisi.sql` | Seyirci bilet geçmişi |
+
+### 7. Demo Veriler — ✅ Yapıldı
+
+`PERDEARKASI_DEMO_VERILER.sql` tekrar çalıştırılabilir; mevcut kayıtları silmez, yalnızca eksik demo kayıtlarını ekler.
+
+| Tablo | Eklenen kayıtlar |
+|---|---|
+| Oyunlar | 6 oyun: Romeo ve Juliet, Hastalık Hastası, Ah Şu Gençler, Küçük Prens, Macbeth, Vatan Kurtaran Şaban |
+| Salonlar | 4 salon: Büyük Sahne (600), Stüdyo Sahne (180), Kara Kutu Sahne (120), Açık Hava Sahnesi (400) |
+| Oyuncular | 12 oyuncu: Ozan Can Atacan, Elif Karakuş, Zilan Taşcı, Emir Bulutbeyaz, Emirhan Şimşek, Ezgi Kurt, Tuğsem Ercan, Deniz Aksoy, Selin Yıldız, Burak Demir, Melis Kaya, Caner Öztürk |
+| Seyirciler | 10 seyirci |
+| Etkinlikler | 13 etkinlik (Aralık 2026 – Mayıs 2027) |
+| Biletler | 33 bilet (29 Satıldı, 4 Rezerve, 2 İptal) + 33 otomatik satış logu |
+
+Güncel veritabanı: **13 oyun, 6 salon, 19 oyuncu, 11 seyirci, 15 etkinlik, 35 bilet, 37 log** (36 Satış + 1 Silme). 7 istenen oyuncunun tamamı doğru oyunlarda; koltuk çakışması ve yetim kayıt yok. 9. ve 10. aşamadaki ekran görüntüleri demo verilerle alınmıştır.
+
+### 8. Yönetici Girişi ve Çıkış — ✅ Yapıldı
+
+- `frmGiris`: kullanıcı adı ve şifre `sp_YoneticiGiris` ile SQL Server'da doğrulanır; hatalı girişte uyarı gösterilir.
+- **Çıkış Yap:** onay istenir; onaylanırsa oturum kapanır ve giriş ekranına dönülür.
 
 | Giriş Ekranı | Hatalı Giriş Uyarısı |
 |---|---|
 | ![Giriş Ekranı](Ekran_Goruntuleri/01_giris_ekrani.png) | ![Hatalı Giriş](Ekran_Goruntuleri/02_hatali_sifre.png) |
 
+### 9. Ana Sayfa (Sayaçlar ve Yaklaşan Etkinlikler) — ✅ Yapıldı
+
+- Oyun, etkinlik, oyuncu ve bilet sayaçları; yaklaşan etkinlikler tablosu (oyun, salon, tarih, bilet fiyatı).
+- Menüden 6 yönetim ekranı açılır; her ekrandan dönüşte sayaçlar ve liste otomatik yenilenir.
+- Veritabanı bağlantısı kurulamazsa tek bir hata mesajı gösterilir.
+
 | Ana Sayfa | Çıkış Onayı |
 |---|---|
 | ![Ana Sayfa](Ekran_Goruntuleri/03_ana_sayfa.png) | ![Çıkış Onayı](Ekran_Goruntuleri/04_cikis_onayi.png) |
 
-### Yönetim Ekranları
+### 10. Yönetim Ekranları (6 CRUD Formu) ve Bilet Log Ekranı — ✅ Yapıldı
 
-Görüntüler demo verilerle alınmıştır.
+- `frmOyunlar`, `frmSalonlar`, `frmOyuncular`, `frmEtkinlikler`, `frmSeyirciler`, `frmBiletler`.
+- Her ekranda ayrı **Ekle, Güncelle, Sil, Temizle, Yenile** butonları ve DataGridView bulunur.
+- Satır seçilince alanlar otomatik dolar; silme öncesi onay istenir; zorunlu alanlar kontrol edilir.
+- SQL hataları `VeriErisim.HataMesaji` ile Türkçe ve anlaşılır mesajlara çevrilir (yabancı anahtar, tekrar eden kayıt vb.).
+- **Biletler ekranında** bilet listesinin altında trigger'ların yazdığı `BiletSatisLoglari` kayıtları ayrı grid olarak izlenir ("Logları Yenile").
 
 | Oyunlar | Salonlar |
 |---|---|
@@ -51,34 +152,26 @@ Görüntüler demo verilerle alınmıştır.
 |---|---|
 | ![Seyirciler](Ekran_Goruntuleri/09_seyirciler.png) | ![Biletler](Ekran_Goruntuleri/10_biletler.png) |
 
-## 🗄️ Veritabanı
+### 11. Otomatik CRUD Testleri — ✅ Yapıldı
 
-![Veritabanı Diyagramı](Veritabani_Diyagrami.png)
+6 ekranın tamamı otomatik test programıyla uçtan uca denendi: **26 / 26 adım başarılı, 0 hata**.
 
-**8 tablo:** `Oyunlar`, `Salonlar`, `Oyuncular`, `Etkinlikler`, `Seyirciler`, `Biletler`, `BiletSatisLoglari` (trigger logları), `Yoneticiler`.
+- Kapsam: Ekle / Güncelle / Sil / Listele akışları, zorunlu alan ve onay pencereleri, bilet trigger loglarının oluşması, "Logları Yenile".
 
-**Stored procedure'ler (28):**
+### 12. Ana Sayfanın Stored Procedure / View'a Taşınması — ✅ Yapıldı
 
-| Tablo | Ekle | Listele | Güncelle | Sil |
-|---|---|---|---|---|
-| Oyunlar | `sp_OyunEkle` | `sp_OyunlariListele` | `sp_OyunGuncelle` | `sp_OyunSil` |
-| Salonlar | `sp_SalonEkle` | `sp_SalonlariListele` | `sp_SalonGuncelle` | `sp_SalonSil` |
-| Oyuncular | `sp_OyuncuEkle` | `sp_OyunculariListele` | `sp_OyuncuGuncelle` | `sp_OyuncuSil` |
-| Etkinlikler | `sp_EtkinlikEkle` | `sp_EtkinlikleriListele` | `sp_EtkinlikGuncelle` | `sp_EtkinlikSil` |
-| Seyirciler | `sp_SeyirciEkle` | `sp_SeyircileriListele` | `sp_SeyirciGuncelle` | `sp_SeyirciSil` |
-| Biletler | `sp_BiletEkle` | `sp_BiletleriListele` | `sp_BiletGuncelle` | `sp_BiletSil` |
+- `AnaSayfa/01_AnaSayfaSayilari.sql` → `sp_AnaSayfaSayilari` (sayaçlar)
+- `Views/04_YaklasanEtkinlikler.sql` → `vw_YaklasanEtkinlikler` (bugün ve sonrasındaki etkinlikler)
+- `AnaSayfa/02_YaklasanEtkinlikleriGetir.sql` → `sp_YaklasanEtkinlikleriGetir` (listeyi tarihe göre sıralı getirir)
+- `Form1.cs` içindeki satır içi SQL sorguları kaldırıldı; ana sayfa artık `VeriErisim.TabloGetir` ile bu prosedürleri çağırıyor. C# tarafında satır içi SQL kalmadı.
+- Doğrulama: sayaçlar **13 / 19 / 15 / 35**, yaklaşan etkinlik **15** kayıt; uygulama açılıp ana sayfa kontrol edildi.
 
-Ek prosedürler: `sp_YoneticiGiris` (giriş), `sp_BiletSatisLoglariniListele` (bilet logları), `sp_AnaSayfaSayilari` (ana sayfa sayaçları), `sp_YaklasanEtkinlikleriGetir` (yaklaşan etkinlikler).
-
-- **Trigger'lar:** `trg_BiletSatisLogu` (bilet eklenince `Satış` logu), `trg_BiletSilmeLogu` (bilet silinince `Silme` logu)
-- **View'lar:** `vw_OyunOyuncuListesi`, `vw_EtkinlikSalonListesi`, `vw_BiletSeyirciListesi`, `vw_YaklasanEtkinlikler`
-- **Index'ler (6):** `Biletler` (EtkinlikID, SeyirciID), `Etkinlikler` (Tarih, OyunID, SalonID), `Oyuncular` (OyunID)
-- **Raporlama sorguları (6):** `Özel Sorgular/` klasöründe (en çok satan oyunlar, etkinlik gelirleri, oyun kadrosu, salon doluluğu, tarih aralığı etkinlikleri, seyirci bilet geçmişi)
+![Ana Sayfa – son hâli](Ekran_Goruntuleri/03_ana_sayfa.png)
 
 ## 🚀 Kurulum
 
 1. `SQL proje kodları/00_VeritabaniKurulum.sql` dosyasını SSMS'te çalıştırın (veritabanı, 8 tablo, PK/FK ilişkileri ve varsayılan yönetici hesabı oluşur).
-2. `SQL proje kodları` altındaki prosedür, trigger, view ve index script'lerini çalıştırın (script'ler tekrar çalıştırılabilir).
+2. `SQL proje kodları` altındaki prosedür, trigger, view ve index script'lerini çalıştırın.
 3. (İsteğe bağlı) `PERDEARKASI_DEMO_VERILER.sql` ile demo verileri yükleyin.
 4. `PerdeArkasi/App.config` içindeki bağlantı cümlesinde sunucu adını düzenleyin:
    ```xml
@@ -94,21 +187,6 @@ Ek prosedürler: `sp_YoneticiGiris` (giriş), `sp_BiletSatisLoglariniListele` (b
 > WHERE KullaniciAdi = N'zehranuryanmaz';
 > ```
 
-## 🧪 Demo Veriler
-
-`PERDEARKASI_DEMO_VERILER.sql` tekrar çalıştırılabilir; mevcut kayıtları silmez, yalnızca eksik demo kayıtlarını ekler.
-
-| Tablo | Eklenen kayıtlar |
-|---|---|
-| Oyunlar | 6 oyun: Romeo ve Juliet, Hastalık Hastası, Ah Şu Gençler, Küçük Prens, Macbeth, Vatan Kurtaran Şaban |
-| Salonlar | 4 salon: Büyük Sahne (600), Stüdyo Sahne (180), Kara Kutu Sahne (120), Açık Hava Sahnesi (400) |
-| Oyuncular | 12 oyuncu: Ozan Can Atacan, Elif Karakuş, Zilan Taşcı, Emir Bulutbeyaz, Emirhan Şimşek, Ezgi Kurt, Tuğsem Ercan, Deniz Aksoy, Selin Yıldız, Burak Demir, Melis Kaya, Caner Öztürk |
-| Seyirciler | 10 seyirci |
-| Etkinlikler | 13 etkinlik (Aralık 2026 – Mayıs 2027) |
-| Biletler | 33 bilet (29 Satıldı, 4 Rezerve, 2 İptal) + 33 otomatik satış logu |
-
-Güncel veritabanı: **13 oyun, 6 salon, 19 oyuncu, 11 seyirci, 15 etkinlik, 35 bilet, 37 log**.
-
 ## 📂 Proje Yapısı
 
 ```text
@@ -121,15 +199,10 @@ PerdeArkasi/
 │   ├── 00_VeritabaniKurulum.sql, PERDEARKASI_DEMO_VERILER.sql
 │   ├── AnaSayfa/ Biletler/ Etkinlikler/ Oyuncular/ Oyunlar/ Salonlar/ Seyirciler/ Yonetici/   (stored procedure'ler)
 │   └── Trigger/ Views/ Index/ Özel Sorgular/
-├── Ekran_Goruntuleri/           10 ekran görüntüsü
+├── Ekran_Goruntuleri/           11 görsel (ekran görüntüleri + veritabanı nesneleri)
 ├── Veritabani_Diyagrami.png
 └── README.md
 ```
-
-## 🚧 Planlananlar
-
-- Özel sorgular için raporlar ekranı
-- Bilet güncellemelerinin de loglanması (UPDATE trigger)
 
 ## 👩‍💻 Geliştirici
 
