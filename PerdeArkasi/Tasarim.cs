@@ -79,5 +79,46 @@ namespace PerdeArkasi
                 grafik.DrawPath(kalem, yol);
             }
         }
+
+        /// <summary>
+        /// Tum formlarda ayni gorunumde olmasi icin DataGridView'i bicimlendirir.
+        /// </summary>
+        public static void GridBicimle(DataGridView grid)
+        {
+            if (grid == null)
+            {
+                return;
+            }
+
+            grid.AllowUserToAddRows = false;
+            grid.AllowUserToDeleteRows = false;
+            grid.AllowUserToResizeRows = false;
+            grid.ReadOnly = true;
+            grid.MultiSelect = false;
+            grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            grid.RowHeadersVisible = false;
+            grid.BackgroundColor = Color.White;
+            grid.BorderStyle = BorderStyle.None;
+            grid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            grid.GridColor = Color.FromArgb(232, 226, 216);
+            grid.EnableHeadersVisualStyles = false;
+            grid.ColumnHeadersHeight = 38;
+            grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            grid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(84, 21, 47);
+            grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            grid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(84, 21, 47);
+            grid.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
+            grid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            grid.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            grid.DefaultCellStyle.Font = new Font("Segoe UI", 9.75F);
+            grid.DefaultCellStyle.ForeColor = Color.FromArgb(51, 51, 51);
+            grid.DefaultCellStyle.BackColor = Color.White;
+            grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(232, 199, 211);
+            grid.DefaultCellStyle.SelectionForeColor = Color.FromArgb(51, 51, 51);
+            grid.DefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
+            grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(251, 246, 238);
+            grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            grid.RowTemplate.Height = 32;
+        }
     }
 }

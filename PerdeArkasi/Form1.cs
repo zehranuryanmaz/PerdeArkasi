@@ -143,6 +143,51 @@ namespace PerdeArkasi
             }
         }
 
+        /// <summary>
+        /// Menu butonlarindan acilan yonetim ekranlarini ortak sekilde gosterir.
+        /// </summary>
+        private void FormAc(Form form)
+        {
+            using (form)
+            {
+                form.ShowDialog(this);
+            }
+
+            // Yonetim ekranindan donunce sayaclar ve yaklasan etkinlikler guncellensin.
+            DashboardVerileriniGetir();
+            YaklasanEtkinlikleriGetir();
+        }
+
+        private void btnOyunlar_Click(object sender, EventArgs e)
+        {
+            FormAc(new frmOyunlar());
+        }
+
+        private void btnSalonlar_Click(object sender, EventArgs e)
+        {
+            FormAc(new frmSalonlar());
+        }
+
+        private void btnOyuncular_Click(object sender, EventArgs e)
+        {
+            FormAc(new frmOyuncular());
+        }
+
+        private void btnEtkinlikler_Click(object sender, EventArgs e)
+        {
+            FormAc(new frmEtkinlikler());
+        }
+
+        private void btnSeyirciler_Click(object sender, EventArgs e)
+        {
+            FormAc(new frmSeyirciler());
+        }
+
+        private void btnBiletler_Click(object sender, EventArgs e)
+        {
+            FormAc(new frmBiletler());
+        }
+
         private void btnCikis_Click(object sender, EventArgs e)
         {
             DialogResult cevap = MessageBox.Show(

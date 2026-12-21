@@ -1,0 +1,11 @@
+USE PERDEARKASI;
+GO
+
+CREATE OR ALTER PROCEDURE sp_BiletSatisLoglariniListele
+AS
+BEGIN
+    SELECT *
+    FROM BiletSatisLoglari
+    ORDER BY LogID DESC;
+END;
+GO

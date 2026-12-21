@@ -6,7 +6,7 @@ PerdeArkası, tiyatro organizasyonlarının yönetimini kolaylaştırmak amacıy
 Proje iki ana parçadan oluşur:
 
 - **Veritabanı katmanı:** Microsoft SQL Server üzerinde tablolar, stored procedure'ler, view'lar, trigger'lar, index'ler ve özel sorgular.
-- **Uygulama katmanı:** C# Windows Forms ile geliştirilmiş, yönetici girişi ve yönetim paneli (ana sayfa) içeren masaüstü arayüzü.
+- **Uygulama katmanı:** C# Windows Forms ile geliştirilmiş; yönetici girişi, yönetim paneli (ana sayfa) ve altı tablo için ekleme, güncelleme, silme, listeleme ekranları içeren masaüstü arayüzü.
 
 ## 🎯 Projenin Amacı
 Tiyatro organizasyonlarında kullanılan bilgilerin düzenli, güvenilir ve ilişkisel bir veritabanı yapısında tutulmasını sağlamak ve temel yönetim işlemlerini kolaylaştırmaktır.
@@ -42,6 +42,34 @@ Doğru giriş yapıldıktan sonra açılan ana sayfada toplam oyun, etkinlik, oy
 
 ![Çıkış Onayı](Ekran_Goruntuleri/04_cikis_onayi.png)
 
+### Yönetim Ekranları (CRUD)
+
+Ana sayfadaki menü butonlarıyla açılan ekranlarda her tablo için listeleme, ekleme, güncelleme ve silme işlemleri ayrı butonlarla yapılır. Tüm işlemler SQL Server'daki stored procedure'ler üzerinden yürütülür; ekranlarda satır seçildiğinde alanlar otomatik doldurulur.
+
+**Oyunlar** (`sp_OyunEkle`, `sp_OyunGuncelle`, `sp_OyunSil`, `sp_OyunlariListele`)
+
+![Oyunlar](Ekran_Goruntuleri/05_oyunlar.png)
+
+**Salonlar** (`sp_SalonEkle`, `sp_SalonGuncelle`, `sp_SalonSil`, `sp_SalonlariListele`)
+
+![Salonlar](Ekran_Goruntuleri/06_salonlar.png)
+
+**Oyuncular** — oyun seçimi birleşik kutudan yapılır (`sp_OyuncuEkle`, `sp_OyuncuGuncelle`, `sp_OyuncuSil`, `sp_OyunculariListele`)
+
+![Oyuncular](Ekran_Goruntuleri/07_oyuncular.png)
+
+**Etkinlikler** — oyun, salon, tarih ve bilet fiyatı alanları (`sp_EtkinlikEkle`, `sp_EtkinlikGuncelle`, `sp_EtkinlikSil`, `sp_EtkinlikleriListele`)
+
+![Etkinlikler](Ekran_Goruntuleri/08_etkinlikler.png)
+
+**Seyirciler** (`sp_SeyirciEkle`, `sp_SeyirciGuncelle`, `sp_SeyirciSil`, `sp_SeyircileriListele`)
+
+![Seyirciler](Ekran_Goruntuleri/09_seyirciler.png)
+
+**Biletler** — bilet kayıtlarının yanında `BiletSatisLoglari` tablosu ayrı bir tabloda gösterilir. Bilet eklenince `trg_BiletSatisLogu`, silinince `trg_BiletSilmeLogu` tetiklenir; log listesi "Logları Yenile" butonuyla da yenilenebilir (`sp_BiletEkle`, `sp_BiletGuncelle`, `sp_BiletSil`, `sp_BiletleriListele`, `sp_BiletSatisLoglariniListele`)
+
+![Biletler](Ekran_Goruntuleri/10_biletler.png)
+
 ## 🔄 Uygulama Akışı
 
 ```text
@@ -50,6 +78,9 @@ Uygulama açılır
           ├── kullanıcı adı + şifre  ──> dbo.sp_YoneticiGiris ile SQL Server'da kontrol
           │        ├── hatalı ──> "Kullanıcı adı veya şifre hatalı!" uyarısı, şifre temizlenir
           │        └── doğru ──> Ana sayfa (frmAnaSayfa)
+          │                         ├── Oyunlar / Salonlar / Oyuncular / Etkinlikler / Seyirciler / Biletler
+          │                         │      └── seçili yönetim ekranı (frmOyunlar, frmSalonlar, ...)
+          │                         │             └── Ekle / Güncelle / Sil / Temizle / Yenile  ──> stored procedure'ler
           │                         └── "Çıkış Yap" ──> onay ──> tekrar giriş ekranı
           └── kapat ──> uygulama sonlanır
 ```
@@ -99,7 +130,7 @@ Diyagramın SSMS üzerindeki kayıtlı kopyası `perdearkasi_diyagram` adıyla v
 
 ## ⚙️ Stored Procedure Listesi
 
-Her tablo için 4 CRUD işlemi (Ekle, Listele, Güncelle, Sil) olmak üzere toplam **24 stored procedure** ve ayrıca giriş için **1 stored procedure** tanımlanmıştır (toplam **25**).
+Her tablo için 4 CRUD işlemi (Ekle, Listele, Güncelle, Sil) olmak üzere toplam **24 stored procedure**, ayrıca giriş için **1** ve bilet loglarını listelemek için **1** stored procedure tanımlanmıştır (toplam **26**).
 
 | Tablo | Ekle | Listele | Güncelle | Sil |
 |---|---|---|---|---|
@@ -113,6 +144,7 @@ Her tablo için 4 CRUD işlemi (Ekle, Listele, Güncelle, Sil) olmak üzere topl
 | Amaç | Stored Procedure |
 |---|---|
 | Yönetici girişi | `sp_YoneticiGiris` |
+| Bilet satış/silme loglarını listeleme | `sp_BiletSatisLoglariniListele` (`SQL proje kodları/Biletler/05_BiletSatisLoglariniListele.sql`) |
 
 ## 🧩 View'lar
 
@@ -181,20 +213,34 @@ PerdeArkasi/
 │   ├── 01_giris_ekrani.png
 │   ├── 02_hatali_sifre.png
 │   ├── 03_ana_sayfa.png
-│   └── 04_cikis_onayi.png
+│   ├── 04_cikis_onayi.png
+│   ├── 05_oyunlar.png
+│   ├── 06_salonlar.png
+│   ├── 07_oyuncular.png
+│   ├── 08_etkinlikler.png
+│   ├── 09_seyirciler.png
+│   └── 10_biletler.png
 ├── PerdeArkasi/                          (C# Windows Forms uygulaması)
 │   ├── PerdeArkasi.csproj
 │   ├── App.config                        (veritabanı bağlantı cümlesi)
 │   ├── Program.cs                        (giriş -> ana sayfa -> çıkış döngüsü)
-│   ├── frmGiris.cs / frmGiris.Designer.cs   (yönetici giriş ekranı)
-│   ├── Form1.cs / Form1.Designer.cs         (frmAnaSayfa - yönetim paneli)
-│   ├── Tasarim.cs                        (yuvarlatılmış köşe / kenarlık yardımcısı)
+│   ├── frmGiris.cs / frmGiris.Designer.cs        (yönetici giriş ekranı)
+│   ├── Form1.cs / Form1.Designer.cs              (frmAnaSayfa - yönetim paneli)
+│   ├── frmOyunlar.cs / frmOyunlar.Designer.cs    (oyun yönetim ekranı)
+│   ├── frmSalonlar.cs / frmSalonlar.Designer.cs  (salon yönetim ekranı)
+│   ├── frmOyuncular.cs / frmOyuncular.Designer.cs        (oyuncu yönetim ekranı)
+│   ├── frmEtkinlikler.cs / frmEtkinlikler.Designer.cs    (etkinlik yönetim ekranı)
+│   ├── frmSeyirciler.cs / frmSeyirciler.Designer.cs      (seyirci yönetim ekranı)
+│   ├── frmBiletler.cs / frmBiletler.Designer.cs          (bilet + log ekranı)
+│   ├── VeriErisim.cs                     (stored procedure çağrıları, parametreler, SQL hata mesajları)
+│   ├── Secenekler.cs                     (birleşik kutular için ID / metin yardımcısı)
+│   ├── Tasarim.cs                        (yuvarlatılmış köşe / kenarlık / grid biçimlendirme)
 │   └── Properties/
 └── SQL proje kodları/
     ├── 00_VeritabaniKurulum.sql
     ├── PERDEARKASI_OYUNLAR.sql
     ├── PERDEARKASI_DÜZENLEME.sql
-    ├── Biletler/        (01_BiletEkle, 02_BiletleriListele, 03_BiletGuncelle, 04_BiletSil)
+    ├── Biletler/        (01_BiletEkle, 02_BiletleriListele, 03_BiletGuncelle, 04_BiletSil, 05_BiletSatisLoglariniListele)
     ├── Etkinlikler/     (01_EtkinlikEkle, 02_EtkinlikleriListele, 03_EtkinlikGuncelle, 04_EtkinlikSil)
     ├── Index/           (6 index script'i)
     ├── Oyuncular/       (01_OyuncuEkle, 02_OyunculariListele, 03_OyuncuGuncelle, 04_OyuncuSil)
@@ -212,6 +258,7 @@ PerdeArkasi/
 - Veritabanı diyagramı (`perdearkasi_diyagram`)
 - Her tablo için 4'er adet CRUD stored procedure'ü (toplam 24)
 - Yönetici girişi için `Yoneticiler` tablosu, SHA2_256 hash ile şifreleme ve `sp_YoneticiGiris` prosedürü
+- Bilet loglarını listelemek için `sp_BiletSatisLoglariniListele` prosedürü (toplam 26 prosedür)
 - Tüm CRUD prosedürlerinin ekleme, listeleme, güncelleme ve silme adımlarıyla test edilmesi
 - Bilet satış ve silme hareketlerini loglayan 2 trigger ve `BiletSatisLoglari` tablosu
 - 3 view, 6 index ve 6 özel sorgu
@@ -221,15 +268,23 @@ PerdeArkasi/
   - Ana sayfa: oyun, etkinlik, oyuncu ve bilet sayaçları ile yaklaşan etkinlikler tablosu
   - "Çıkış Yap" ile onaylı çıkış ve giriş ekranına dönüş
   - Veritabanına bağlanılamazsa yalnızca hata durumunda mesaj gösterme
+  - Menüden açılan 6 yönetim ekranı: **Oyunlar, Salonlar, Oyuncular, Etkinlikler, Seyirciler, Biletler**
+    - Her ekranda ayrı **Ekle, Güncelle, Sil, Temizle, Yenile** butonları ve alanlar için etiket + metin kutusu / birleşik kutu / sayı kutusu / tarih seçici
+    - Listeleme ve tüm CRUD işlemleri yalnızca stored procedure'ler üzerinden (`VeriErisim` sınıfı); arayüzde satır içi SQL yok
+    - Grid'de satır seçilince alanların otomatik dolması (`CurrentCellChanged`), silme öncesi onay penceresi
+    - Zorunlu alan, geçersiz değer, yabancı anahtar (547), tekrar eden kayıt (2601/2627) gibi SQL hatalarının Türkçe mesajlarla gösterilmesi
+    - **Biletler** ekranında `BiletSatisLoglari` için ayrı tablo, **"Logları Yenile"** butonu ve ekleme/güncelleme/silme sonrası logların otomatik yenilenmesi; silme onayında `trg_BiletSilmeLogu` bilgisi
+    - Yönetim ekranı kapatılınca ana sayfa sayaçlarının ve yaklaşan etkinliklerin yenilenmesi
+  - Ekranlardaki tüm Ekle / Güncelle / Sil / Listele akışlarının otomatik test programıyla uçtan uca doğrulanması (26/26 adım başarılı)
 - Ekran görüntüleri ve ayrıntılı README
 
 ## 🚧 Geliştirme Aşaması
 Proje geliştirme süreci devam etmektedir. Sonraki aşamalarda planlananlar:
 
-- Oyunlar, Salonlar, Oyuncular, Etkinlikler, Seyirciler ve Biletler için CRUD yönetim ekranları ve menü butonlarının bu ekranlara bağlanması
 - Ana sayfa sayımlarının ve listelerin stored procedure / view'lar üzerinden alınması
 - Özel sorguların raporlar ekranında gösterilmesi
 - Demo verileriyle ekranların doldurulması
+- Bilet güncellemelerinin de loglanması için UPDATE trigger eklenmesi (şu an yalnızca ekleme ve silme loglanır)
 
 ## 👩‍💻 Geliştirici
 Zehra Nur Yanmaz

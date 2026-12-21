@@ -108,6 +108,7 @@ namespace PerdeArkasi
             this.btnSalonlar.TabIndex = 8;
             this.btnSalonlar.Text = "Salonlar";
             this.btnSalonlar.UseVisualStyleBackColor = false;
+            this.btnSalonlar.Click += new System.EventHandler(this.btnSalonlar_Click);
             // 
             // btnCikis
             // 
@@ -140,6 +141,7 @@ namespace PerdeArkasi
             this.btnSeyirciler.TabIndex = 7;
             this.btnSeyirciler.Text = "Seyirciler";
             this.btnSeyirciler.UseVisualStyleBackColor = false;
+            this.btnSeyirciler.Click += new System.EventHandler(this.btnSeyirciler_Click);
             // 
             // btnEtkinlikler
             // 
@@ -155,6 +157,7 @@ namespace PerdeArkasi
             this.btnEtkinlikler.TabIndex = 6;
             this.btnEtkinlikler.Text = "Etkinlikler";
             this.btnEtkinlikler.UseVisualStyleBackColor = false;
+            this.btnEtkinlikler.Click += new System.EventHandler(this.btnEtkinlikler_Click);
             // 
             // btnBiletler
             // 
@@ -170,6 +173,7 @@ namespace PerdeArkasi
             this.btnBiletler.TabIndex = 5;
             this.btnBiletler.Text = "Biletler";
             this.btnBiletler.UseVisualStyleBackColor = false;
+            this.btnBiletler.Click += new System.EventHandler(this.btnBiletler_Click);
             // 
             // btnOyuncular
             // 
@@ -185,6 +189,7 @@ namespace PerdeArkasi
             this.btnOyuncular.TabIndex = 4;
             this.btnOyuncular.Text = "Oyuncular";
             this.btnOyuncular.UseVisualStyleBackColor = false;
+            this.btnOyuncular.Click += new System.EventHandler(this.btnOyuncular_Click);
             // 
             // btnOyunlar
             // 
@@ -200,6 +205,7 @@ namespace PerdeArkasi
             this.btnOyunlar.TabIndex = 3;
             this.btnOyunlar.Text = "Oyunlar";
             this.btnOyunlar.UseVisualStyleBackColor = false;
+            this.btnOyunlar.Click += new System.EventHandler(this.btnOyunlar_Click);
             // 
             // lblAltBaslik
             // 

@@ -61,7 +61,45 @@
     <Compile Include="frmGiris.Designer.cs">
       <DependentUpon>frmGiris.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmOyunlar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmOyunlar.Designer.cs">
+      <DependentUpon>frmOyunlar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmSalonlar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSalonlar.Designer.cs">
+      <DependentUpon>frmSalonlar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmOyuncular.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmOyuncular.Designer.cs">
+      <DependentUpon>frmOyuncular.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmEtkinlikler.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmEtkinlikler.Designer.cs">
+      <DependentUpon>frmEtkinlikler.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmSeyirciler.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSeyirciler.Designer.cs">
+      <DependentUpon>frmSeyirciler.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmBiletler.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmBiletler.Designer.cs">
+      <DependentUpon>frmBiletler.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Secenekler.cs" />
     <Compile Include="Tasarim.cs" />
+    <Compile Include="VeriErisim.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Form1.resx">
