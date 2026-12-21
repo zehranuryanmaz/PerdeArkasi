@@ -3,18 +3,77 @@
 ## 📌 Proje Hakkında
 PerdeArkası, tiyatro organizasyonlarının yönetimini kolaylaştırmak amacıyla geliştirilen bir tiyatro otomasyon sistemidir. Sistem; tiyatro oyunları, oyuncular, salonlar, etkinlikler, seyirciler ve bilet işlemlerinin veritabanı üzerinden yönetilmesini hedefler.
 
+Proje iki ana parçadan oluşur:
+
+- **Veritabanı katmanı:** Microsoft SQL Server üzerinde tablolar, stored procedure'ler, view'lar, trigger'lar, index'ler ve özel sorgular.
+- **Uygulama katmanı:** C# Windows Forms ile geliştirilmiş, yönetici girişi ve yönetim paneli (ana sayfa) içeren masaüstü arayüzü.
+
 ## 🎯 Projenin Amacı
 Tiyatro organizasyonlarında kullanılan bilgilerin düzenli, güvenilir ve ilişkisel bir veritabanı yapısında tutulmasını sağlamak ve temel yönetim işlemlerini kolaylaştırmaktır.
 
 ## 🛠️ Kullanılan Teknolojiler
-- Microsoft SQL Server
-- SQL Server Management Studio (SSMS)
-- T-SQL
-- Git ve GitHub
+
+| Katman | Teknoloji |
+|---|---|
+| Veritabanı | Microsoft SQL Server |
+| Yönetim aracı | SQL Server Management Studio (SSMS) |
+| Sorgu dili | T-SQL |
+| Uygulama | C# – Windows Forms (.NET Framework 4.7.2) |
+| Derleme | Visual Studio / MSBuild |
+| Sürüm kontrolü | Git ve GitHub |
+
+## 📸 Ekran Görüntüleri
+
+### Giriş Ekranı
+![Giriş Ekranı](Ekran_Goruntuleri/01_giris_ekrani.png)
+
+### Hatalı Giriş Uyarısı
+Yanlış kullanıcı adı veya şifre girildiğinde SQL Server üzerinden doğrulama başarısız olur ve uyarı gösterilir.
+
+![Hatalı Giriş Uyarısı](Ekran_Goruntuleri/02_hatali_sifre.png)
+
+### Ana Sayfa (Yönetim Paneli)
+Doğru giriş yapıldıktan sonra açılan ana sayfada toplam oyun, etkinlik, oyuncu ve bilet sayıları ile yaklaşan etkinlikler listelenir.
+
+![Ana Sayfa](Ekran_Goruntuleri/03_ana_sayfa.png)
+
+### Çıkış Onayı
+"Çıkış Yap" butonuna basıldığında onay istenir; onaylanırsa oturum kapanır ve giriş ekranına dönülür.
+
+![Çıkış Onayı](Ekran_Goruntuleri/04_cikis_onayi.png)
+
+## 🔄 Uygulama Akışı
+
+```text
+Uygulama açılır
+   └──> Giriş ekranı (frmGiris)
+          ├── kullanıcı adı + şifre  ──> dbo.sp_YoneticiGiris ile SQL Server'da kontrol
+          │        ├── hatalı ──> "Kullanıcı adı veya şifre hatalı!" uyarısı, şifre temizlenir
+          │        └── doğru ──> Ana sayfa (frmAnaSayfa)
+          │                         └── "Çıkış Yap" ──> onay ──> tekrar giriş ekranı
+          └── kapat ──> uygulama sonlanır
+```
+
+## 🔐 Yönetici Girişi
+
+| Bilgi | Değer |
+|---|---|
+| Varsayılan kullanıcı adı | `zehranuryanmaz` |
+| Varsayılan şifre | `150825` |
+| Şifre saklama | `SHA2_256` hash (`VARBINARY(32)`) — düz metin tutulmaz |
+| Doğrulama | `dbo.sp_YoneticiGiris` stored procedure |
+
+Giriş bilgileri `dbo.Yoneticiler` tablosundadır ve yalnızca `Aktif = 1` olan hesaplar giriş yapabilir. Şifre değiştirmek için:
+
+```sql
+UPDATE dbo.Yoneticiler
+SET SifreHash = HASHBYTES('SHA2_256', N'yeniSifre')
+WHERE KullaniciAdi = N'zehranuryanmaz';
+```
 
 ## 🗄️ Veritabanı Yapısı
 
-Veritabanında 6 temel tablo bulunmaktadır:
+Veritabanında **8 tablo** bulunmaktadır (6 ana tablo + bilet log tablosu + yönetici tablosu):
 
 1. **Oyunlar:** Tiyatro oyunlarının bilgilerini tutar (`OyunID`, `OyunAdi`, `OyunTuru`, `Sure`, `Aciklama`).
 2. **Salonlar:** Tiyatro salonlarının bilgilerini tutar (`SalonID`, `SalonAdi`, `Kapasite`).
@@ -22,6 +81,8 @@ Veritabanında 6 temel tablo bulunmaktadır:
 4. **Etkinlikler:** Oyunların sahneleneceği etkinlikleri tutar (`EtkinlikID`, `OyunID`, `SalonID`, `Tarih`, `BiletFiyatı`).
 5. **Seyirciler:** Seyirci bilgilerini tutar (`SeyirciID`, `Ad`, `Soyad`, `Telefon`, `Eposta`).
 6. **Biletler:** Satılan biletlerin bilgilerini tutar (`BiletID`, `EtkinlikID`, `SeyirciID`, `SiraNo`, `KoltukNo`, `SatisTarihi`, `Durum`).
+7. **BiletSatisLoglari:** Bilet satış ve silme hareketlerinin trigger'lar tarafından loglandığı tablodur (`LogID`, `BiletID`, `EtkinlikID`, `SeyirciID`, `SatisTarihi`, `Durum`, `KayitTarihi`, `IslemTuru`).
+8. **Yoneticiler:** Giriş ekranı için yönetici hesaplarını tutar (`YoneticiID`, `KullaniciAdi`, `SifreHash`, `Aktif`).
 
 ### 🔗 İlişkiler (Foreign Key)
 - `Oyuncular.OyunID` → `Oyunlar.OyunID`
@@ -38,7 +99,7 @@ Diyagramın SSMS üzerindeki kayıtlı kopyası `perdearkasi_diyagram` adıyla v
 
 ## ⚙️ Stored Procedure Listesi
 
-Her tablo için 4 CRUD işlemi (Ekle, Listele, Güncelle, Sil) olmak üzere toplam **24 stored procedure** tanımlanmıştır.
+Her tablo için 4 CRUD işlemi (Ekle, Listele, Güncelle, Sil) olmak üzere toplam **24 stored procedure** ve ayrıca giriş için **1 stored procedure** tanımlanmıştır (toplam **25**).
 
 | Tablo | Ekle | Listele | Güncelle | Sil |
 |---|---|---|---|---|
@@ -49,12 +110,64 @@ Her tablo için 4 CRUD işlemi (Ekle, Listele, Güncelle, Sil) olmak üzere topl
 | Seyirciler | `sp_SeyirciEkle` | `sp_SeyircileriListele` | `sp_SeyirciGuncelle` | `sp_SeyirciSil` |
 | Biletler | `sp_BiletEkle` | `sp_BiletleriListele` | `sp_BiletGuncelle` | `sp_BiletSil` |
 
+| Amaç | Stored Procedure |
+|---|---|
+| Yönetici girişi | `sp_YoneticiGiris` |
+
+## 🧩 View'lar
+
+| View | Açıklama |
+|---|---|
+| `vw_OyunOyuncuListesi` | Oyunları, o oyunda görev alan oyuncularla birlikte listeler |
+| `vw_EtkinlikSalonListesi` | Etkinlikleri salon bilgileriyle birlikte listeler |
+| `vw_BiletSeyirciListesi` | Biletleri seyirci bilgileriyle birlikte listeler |
+
+## ⚡ Trigger'lar
+
+| Trigger | Tablo | Olay | Görev |
+|---|---|---|---|
+| `trg_BiletSatisLogu` | `Biletler` | `AFTER INSERT` | Satılan her bileti `BiletSatisLoglari` tablosuna loglar |
+| `trg_BiletSilmeLogu` | `Biletler` | `AFTER DELETE` | Silinen her bileti `IslemTuru = 'Silme'` bilgisiyle loglar |
+
+## 📑 Index'ler
+
+| Index | Tablo | Kolon |
+|---|---|---|
+| `IX_Biletler_EtkinlikID` | `Biletler` | `EtkinlikID` |
+| `IX_Biletler_SeyirciID` | `Biletler` | `SeyirciID` |
+| `IX_Etkinlikler_Tarih` | `Etkinlikler` | `Tarih` |
+| `IX_Etkinlikler_OyunID` | `Etkinlikler` | `OyunID` |
+| `IX_Etkinlikler_SalonID` | `Etkinlikler` | `SalonID` |
+| `IX_Oyuncular_OyunID` | `Oyuncular` | `OyunID` |
+
+## 🔎 Özel Sorgular
+
+`Özel Sorgular` klasöründe 6 adet raporlama sorgusu bulunur:
+
+| Dosya | Amaç |
+|---|---|
+| `01_EnCokBiletSatilanOyunlar.sql` | En çok bilet satılan oyunlar |
+| `02_EtkinlikBazindaGelir.sql` | Etkinlik bazında toplam gelir |
+| `03_OyunOyuncuKadroListesi.sql` | Oyun bazında oyuncu kadrosu |
+| `04_SalonDolulukOrani.sql` | Salonların doluluk oranları |
+| `05_TarihAraligindakiEtkinlikler.sql` | Belirli tarih aralığındaki etkinlikler |
+| `06_SeyirciBiletGecmisi.sql` | Seyircilerin bilet geçmişi |
+
 ## 🚀 Kurulum Adımları
 
-1. `SQL proje kodları/00_VeritabaniKurulum.sql` dosyasını SSMS'te çalıştırın. Bu script `PERDEARKASI` veritabanını, 6 tabloyu, Primary Key ve Foreign Key yapılarını oluşturur.
-2. (İsteğe bağlı) `SQL proje kodları/PERDEARKASI_OYUNLAR.sql` dosyasını çalıştırarak örnek oyun kayıtlarını ekleyin.
-3. `Biletler`, `Etkinlikler`, `Oyuncular`, `Oyunlar`, `Salonlar` ve `Seyirciler` klasörlerindeki stored procedure script'lerini çalıştırın. Script'ler `USE PERDEARKASI` ve `CREATE OR ALTER PROCEDURE` yapısında olduğu için mevcut veritabanında güvenle tekrar çalıştırılabilir.
-4. Veritabanı diyagramını SSMS'te `Veritabanı Diyagramları` altından görüntüleyebilir veya bu repodaki `Veritabani_Diyagrami.png` görseline bakabilirsiniz.
+1. `SQL proje kodları/00_VeritabaniKurulum.sql` dosyasını SSMS'te çalıştırın. Bu script `PERDEARKASI` veritabanını, 8 tabloyu, Primary Key ve Foreign Key yapılarını ve varsayılan yönetici hesabını oluşturur.
+2. `Biletler`, `Etkinlikler`, `Oyuncular`, `Oyunlar`, `Salonlar`, `Seyirciler` ve `Yonetici` klasörlerindeki stored procedure script'lerini çalıştırın. Script'ler `USE PERDEARKASI` ve `CREATE OR ALTER PROCEDURE` yapısında olduğu için mevcut veritabanında güvenle tekrar çalıştırılabilir.
+3. `Trigger`, `Views` ve `Index` klasörlerindeki script'leri sırasıyla çalıştırın. (Trigger script'lerinden `01_BiletSatisLoglari.sql` yalnızca log tablosu yoksa çalıştırılmalıdır; tablo kurulum script'inde zaten oluşturulmaktadır.)
+4. (İsteğe bağlı) `SQL proje kodları/PERDEARKASI_OYUNLAR.sql` dosyasını çalıştırarak örnek oyun kayıtlarını ekleyin.
+5. `PerdeArkasi/App.config` içindeki `PerdeArkasiDB` bağlantı cümlesindeki sunucu adını kendi SQL Server örneğinize göre düzenleyin:
+   ```xml
+   Data Source=localhost\MSSQLSERVER02;Initial Catalog=PERDEARKASI;Integrated Security=True;TrustServerCertificate=True
+   ```
+6. `PerdeArkasi.slnx` (veya `PerdeArkasi/PerdeArkasi.csproj`) dosyasını Visual Studio ile açıp derleyin ve çalıştırın.
+7. Giriş ekranında varsayılan yönetici hesabıyla giriş yapın:
+   - Kullanıcı adı: `zehranuryanmaz`
+   - Şifre: `150825`
+8. Veritabanı diyagramını SSMS'te `Veritabanı Diyagramları` altından görüntüleyebilir veya bu repodaki `Veritabani_Diyagrami.png` görseline bakabilirsiniz.
 
 ## 📂 Proje Yapısı
 
@@ -62,27 +175,61 @@ Her tablo için 4 CRUD işlemi (Ekle, Listele, Güncelle, Sil) olmak üzere topl
 PerdeArkasi/
 ├── README.md
 ├── Veritabani_Diyagrami.png
+├── PerdeArkasi.slnx
+├── .gitignore
+├── Ekran_Goruntuleri/
+│   ├── 01_giris_ekrani.png
+│   ├── 02_hatali_sifre.png
+│   ├── 03_ana_sayfa.png
+│   └── 04_cikis_onayi.png
+├── PerdeArkasi/                          (C# Windows Forms uygulaması)
+│   ├── PerdeArkasi.csproj
+│   ├── App.config                        (veritabanı bağlantı cümlesi)
+│   ├── Program.cs                        (giriş -> ana sayfa -> çıkış döngüsü)
+│   ├── frmGiris.cs / frmGiris.Designer.cs   (yönetici giriş ekranı)
+│   ├── Form1.cs / Form1.Designer.cs         (frmAnaSayfa - yönetim paneli)
+│   ├── Tasarim.cs                        (yuvarlatılmış köşe / kenarlık yardımcısı)
+│   └── Properties/
 └── SQL proje kodları/
     ├── 00_VeritabaniKurulum.sql
     ├── PERDEARKASI_OYUNLAR.sql
     ├── PERDEARKASI_DÜZENLEME.sql
     ├── Biletler/        (01_BiletEkle, 02_BiletleriListele, 03_BiletGuncelle, 04_BiletSil)
     ├── Etkinlikler/     (01_EtkinlikEkle, 02_EtkinlikleriListele, 03_EtkinlikGuncelle, 04_EtkinlikSil)
+    ├── Index/           (6 index script'i)
     ├── Oyuncular/       (01_OyuncuEkle, 02_OyunculariListele, 03_OyuncuGuncelle, 04_OyuncuSil)
     ├── Oyunlar/         (01_OyunEkle, 02_OyunGuncelle, 03_OyunlariListele, 04_OyunSil)
     ├── Salonlar/        (01_SalonEkle, 02_SalonlariListele, 03_SalonGuncelle, 04_SalonSil)
-    └── Seyirciler/      (01_SeyirciEkle, 02_SeyircileriListele, 03_SeyirciGuncelle, 04_SeyirciSil)
+    ├── Seyirciler/      (01_SeyirciEkle, 02_SeyircileriListele, 03_SeyirciGuncelle, 04_SeyirciSil)
+    ├── Trigger/         (01_BiletSatisLoglari, 02_BiletSatisTrigger, 03_LogTablosuIslemTuru, 04_BiletSilmeTrigger)
+    ├── Views/           (01_OyunOyuncuListesi, 02_EtkinlikSalonListesi, 03_BiletSeyirciListesi)
+    ├── Yonetici/        (01_YoneticiTablosu, 02_YoneticiGiris)
+    └── Özel Sorgular/   (6 raporlama sorgusu)
 ```
 
 ## ✅ Gerçekleştirilen İşlemler
-- Altı tablo ve Primary Key / Foreign Key ilişkileri
-- Veritabanı diyagramı
+- 8 tablo ve Primary Key / Foreign Key ilişkileri (5 Foreign Key)
+- Veritabanı diyagramı (`perdearkasi_diyagram`)
 - Her tablo için 4'er adet CRUD stored procedure'ü (toplam 24)
+- Yönetici girişi için `Yoneticiler` tablosu, SHA2_256 hash ile şifreleme ve `sp_YoneticiGiris` prosedürü
 - Tüm CRUD prosedürlerinin ekleme, listeleme, güncelleme ve silme adımlarıyla test edilmesi
-- Veritabanı kurulum script'i ve diyagram görseli
+- Bilet satış ve silme hareketlerini loglayan 2 trigger ve `BiletSatisLoglari` tablosu
+- 3 view, 6 index ve 6 özel sorgu
+- C# Windows Forms arayüzü:
+  - Tasarıma uygun yönetici giriş ekranı (bordo/krem tema, yuvarlatılmış köşeler, örnek yazılar)
+  - SQL Server üzerinden doğrulama, hatalı girişte uyarı
+  - Ana sayfa: oyun, etkinlik, oyuncu ve bilet sayaçları ile yaklaşan etkinlikler tablosu
+  - "Çıkış Yap" ile onaylı çıkış ve giriş ekranına dönüş
+  - Veritabanına bağlanılamazsa yalnızca hata durumunda mesaj gösterme
+- Ekran görüntüleri ve ayrıntılı README
 
 ## 🚧 Geliştirme Aşaması
-Proje geliştirme süreci devam etmektedir. Trigger, View, Index, özel SQL sorguları ve C# Windows Forms arayüzü sonraki geliştirme aşamalarında projeye eklenecektir.
+Proje geliştirme süreci devam etmektedir. Sonraki aşamalarda planlananlar:
+
+- Oyunlar, Salonlar, Oyuncular, Etkinlikler, Seyirciler ve Biletler için CRUD yönetim ekranları ve menü butonlarının bu ekranlara bağlanması
+- Ana sayfa sayımlarının ve listelerin stored procedure / view'lar üzerinden alınması
+- Özel sorguların raporlar ekranında gösterilmesi
+- Demo verileriyle ekranların doldurulması
 
 ## 👩‍💻 Geliştirici
 Zehra Nur Yanmaz
