@@ -1,9 +1,0 @@
-USE PERDEARKASI;
-GO
-
-CREATE OR ALTER PROCEDURE sp_SeyircileriListele
-AS
-BEGIN
-    SELECT * FROM Seyirciler;
-END;
-GO

@@ -1,6 +1,0 @@
-USE PERDEARKASI;
-GO
-
-CREATE NONCLUSTERED INDEX IX_Oyuncular_OyunID
-ON dbo.Oyuncular (OyunID);
-GO

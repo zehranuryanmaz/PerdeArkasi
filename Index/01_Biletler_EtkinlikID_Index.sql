@@ -1,6 +1,0 @@
-USE PERDEARKASI;
-GO
-
-CREATE NONCLUSTERED INDEX IX_Biletler_EtkinlikID
-ON dbo.Biletler (EtkinlikID);
-GO
