@@ -98,6 +98,20 @@ Ek prosedürler: `sp_YoneticiGiris` (giriş), `sp_BiletSatisLoglariniListele` (b
 | `05_TarihAraligindakiEtkinlikler.sql` | Belirli tarih aralığındaki etkinlikler |
 | `06_SeyirciBiletGecmisi.sql` | Seyirci bilet geçmişi |
 
+Sorguların tamamı `PERDEARKASI` veritabanında çalıştırıldı ve dönen sonuçlar görselleştirildi (toplam **61 satır**). Her görselde sorgunun SQL kodu ve SQL Server'dan dönen gerçek sonuç tablosu yer alır.
+
+| 1. En Çok Bilet Satılan Oyunlar (13 satır) | 2. Etkinlik Bazında Gelir (15 satır) |
+|---|---|
+| ![Özel Sorgu 1](Ekran_Goruntuleri/12_ozel_sorgu_01.png) | ![Özel Sorgu 2](Ekran_Goruntuleri/13_ozel_sorgu_02.png) |
+
+| 3. Oyun–Oyuncu Kadro Listesi (19 satır) | 4. Salon Doluluk Oranı (5 satır) |
+|---|---|
+| ![Özel Sorgu 3](Ekran_Goruntuleri/14_ozel_sorgu_03.png) | ![Özel Sorgu 4](Ekran_Goruntuleri/15_ozel_sorgu_04.png) |
+
+| 5. Tarih Aralığındaki Etkinlikler (7 satır) | 6. Seyirci Bilet Geçmişi (2 satır) |
+|---|---|
+| ![Özel Sorgu 5](Ekran_Goruntuleri/16_ozel_sorgu_05.png) | ![Özel Sorgu 6](Ekran_Goruntuleri/17_ozel_sorgu_06.png) |
+
 ### 7. Demo Veriler — ✅ Yapıldı
 
 `PERDEARKASI_DEMO_VERILER.sql` tekrar çalıştırılabilir; mevcut kayıtları silmez, yalnızca eksik demo kayıtlarını ekler.
@@ -199,7 +213,7 @@ PerdeArkasi/
 │   ├── 00_VeritabaniKurulum.sql, PERDEARKASI_DEMO_VERILER.sql
 │   ├── AnaSayfa/ Biletler/ Etkinlikler/ Oyuncular/ Oyunlar/ Salonlar/ Seyirciler/ Yonetici/   (stored procedure'ler)
 │   └── Trigger/ Views/ Index/ Özel Sorgular/
-├── Ekran_Goruntuleri/           11 görsel (ekran görüntüleri + veritabanı nesneleri)
+├── Ekran_Goruntuleri/           17 görsel (ekran görüntüleri, veritabanı nesneleri, özel sorgu sonuçları)
 ├── Veritabani_Diyagrami.png
 └── README.md
 ```
