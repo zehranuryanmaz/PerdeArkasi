@@ -38,6 +38,7 @@ namespace PerdeArkasi
             this.btnBiletler = new System.Windows.Forms.Button();
             this.btnOyuncular = new System.Windows.Forms.Button();
             this.btnOyunlar = new System.Windows.Forms.Button();
+            this.btnRaporlar = new System.Windows.Forms.Button();
             this.lblAltBaslik = new System.Windows.Forms.Label();
             this.lblBaslik = new System.Windows.Forms.Label();
             this.pnlIcerik = new System.Windows.Forms.Panel();
@@ -80,6 +81,7 @@ namespace PerdeArkasi
             this.pnlMenu.Controls.Add(this.lblAltBilgi);
             this.pnlMenu.Controls.Add(this.lblSurum);
             this.pnlMenu.Controls.Add(this.btnSalonlar);
+            this.pnlMenu.Controls.Add(this.btnRaporlar);
             this.pnlMenu.Controls.Add(this.btnCikis);
             this.pnlMenu.Controls.Add(this.btnSeyirciler);
             this.pnlMenu.Controls.Add(this.btnEtkinlikler);
@@ -110,6 +112,22 @@ namespace PerdeArkasi
             this.btnSalonlar.UseVisualStyleBackColor = false;
             this.btnSalonlar.Click += new System.EventHandler(this.btnSalonlar_Click);
             // 
+            // btnRaporlar
+            // 
+            this.btnRaporlar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(82)))), ((int)(((byte)(104)))));
+            this.btnRaporlar.FlatAppearance.BorderSize = 0;
+            this.btnRaporlar.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(163)))), ((int)(((byte)(106)))), ((int)(((byte)(128)))));
+            this.btnRaporlar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRaporlar.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnRaporlar.ForeColor = System.Drawing.Color.White;
+            this.btnRaporlar.Location = new System.Drawing.Point(20, 508);
+            this.btnRaporlar.Name = "btnRaporlar";
+            this.btnRaporlar.Size = new System.Drawing.Size(190, 42);
+            this.btnRaporlar.TabIndex = 13;
+            this.btnRaporlar.Text = "Raporlar";
+            this.btnRaporlar.UseVisualStyleBackColor = false;
+            this.btnRaporlar.Click += new System.EventHandler(this.btnRaporlar_Click);
+            // 
             // btnCikis
             // 
             this.btnCikis.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(21)))), ((int)(((byte)(47)))));
@@ -119,7 +137,7 @@ namespace PerdeArkasi
             this.btnCikis.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCikis.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCikis.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(199)))), ((int)(((byte)(211)))));
-            this.btnCikis.Location = new System.Drawing.Point(20, 505);
+            this.btnCikis.Location = new System.Drawing.Point(20, 562);
             this.btnCikis.Name = "btnCikis";
             this.btnCikis.Size = new System.Drawing.Size(190, 40);
             this.btnCikis.TabIndex = 12;
@@ -487,7 +505,7 @@ namespace PerdeArkasi
             this.lblSurum.AutoSize = true;
             this.lblSurum.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.lblSurum.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(199)))), ((int)(((byte)(211)))));
-            this.lblSurum.Location = new System.Drawing.Point(11, 591);
+            this.lblSurum.Location = new System.Drawing.Point(11, 626);
             this.lblSurum.Name = "lblSurum";
             this.lblSurum.Size = new System.Drawing.Size(144, 20);
             this.lblSurum.TabIndex = 9;
@@ -498,7 +516,7 @@ namespace PerdeArkasi
             this.lblAltBilgi.AutoSize = true;
             this.lblAltBilgi.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.lblAltBilgi.ForeColor = System.Drawing.Color.Gainsboro;
-            this.lblAltBilgi.Location = new System.Drawing.Point(12, 622);
+            this.lblAltBilgi.Location = new System.Drawing.Point(12, 654);
             this.lblAltBilgi.Name = "lblAltBilgi";
             this.lblAltBilgi.Size = new System.Drawing.Size(191, 17);
             this.lblAltBilgi.TabIndex = 10;
@@ -507,7 +525,7 @@ namespace PerdeArkasi
             // pnlAyirac
             // 
             this.pnlAyirac.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(82)))), ((int)(((byte)(104)))));
-            this.pnlAyirac.Location = new System.Drawing.Point(12, 553);
+            this.pnlAyirac.Location = new System.Drawing.Point(12, 614);
             this.pnlAyirac.Name = "pnlAyirac";
             this.pnlAyirac.Size = new System.Drawing.Size(190, 2);
             this.pnlAyirac.TabIndex = 11;
@@ -544,6 +562,7 @@ namespace PerdeArkasi
         private System.Windows.Forms.Label lblBaslik;
         private System.Windows.Forms.Label lblAltBaslik;
         private System.Windows.Forms.Button btnOyunlar;
+        private System.Windows.Forms.Button btnRaporlar;
         private System.Windows.Forms.Button btnSalonlar;
         private System.Windows.Forms.Button btnCikis;
         private System.Windows.Forms.Button btnSeyirciler;

@@ -152,6 +152,11 @@ namespace PerdeArkasi
             FormAc(new frmBiletler());
         }
 
+        private void btnRaporlar_Click(object sender, EventArgs e)
+        {
+            FormAc(new frmRaporlar());
+        }
+
         private void btnCikis_Click(object sender, EventArgs e)
         {
             DialogResult cevap = MessageBox.Show(

@@ -97,6 +97,12 @@
     <Compile Include="frmBiletler.Designer.cs">
       <DependentUpon>frmBiletler.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmRaporlar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRaporlar.Designer.cs">
+      <DependentUpon>frmRaporlar.cs</DependentUpon>
+    </Compile>
     <Compile Include="Secenekler.cs" />
     <Compile Include="Tasarim.cs" />
     <Compile Include="VeriErisim.cs" />

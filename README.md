@@ -12,7 +12,7 @@ Tiyatro oyunları, salonlar, oyuncular, etkinlikler, seyirciler ve biletlerin te
 
 ## ✅ Proje Planı – Aşama Aşama Yapılanlar
 
-Tüm aşamalar tamamlandı ve her biri bittiği anda bu dosyaya **✅ Yapıldı** olarak görseliyle birlikte işlendi. **Durum: 12 / 12 tamamlandı** (son güncelleme: 22.12.2026).
+Tüm aşamalar tamamlandı ve her biri bittiği anda bu dosyaya **✅ Yapıldı** olarak görseliyle birlikte işlendi. **Durum: 13 / 13 tamamlandı** (son güncelleme: 22.12.2026).
 
 | # | Aşama | Durum |
 |---|---|---|
@@ -28,6 +28,7 @@ Tüm aşamalar tamamlandı ve her biri bittiği anda bu dosyaya **✅ Yapıldı*
 | 10 | Yönetim ekranları (6 CRUD formu) ve bilet log ekranı | ✅ Yapıldı |
 | 11 | Otomatik CRUD testleri (26/26) | ✅ Yapıldı |
 | 12 | Ana sayfanın stored procedure / view'a taşınması | ✅ Yapıldı |
+| 13 | Raporlama ekranı (6 özel sorgu, stored procedure ile) | ✅ Yapıldı |
 
 ![Veritabanı Nesneleri](Ekran_Goruntuleri/11_veritabani_nesneleri.png)
 
@@ -43,7 +44,7 @@ Tüm aşamalar tamamlandı ve her biri bittiği anda bu dosyaya **✅ Yapıldı*
 
 ### 2. Stored Procedure'ler — ✅ Yapıldı
 
-6 tablo için 24 CRUD prosedürü (her tabloya Ekle / Listele / Güncelle / Sil) ve 4 ek prosedür olmak üzere toplam **28 stored procedure** oluşturuldu. Script'ler `CREATE OR ALTER PROCEDURE` yapısındadır; uygulamadaki tüm işlemler bu prosedürler üzerinden yürütülür.
+6 tablo için 24 CRUD prosedürü (her tabloya Ekle / Listele / Güncelle / Sil), 4 ek prosedür ve 13. aşamada eklenen 6 rapor prosedürü olmak üzere toplam **34 stored procedure** oluşturuldu. Script'ler `CREATE OR ALTER PROCEDURE` yapısındadır; uygulamadaki tüm işlemler bu prosedürler üzerinden yürütülür.
 
 | Tablo | Ekle | Listele | Güncelle | Sil |
 |---|---|---|---|---|
@@ -55,6 +56,8 @@ Tüm aşamalar tamamlandı ve her biri bittiği anda bu dosyaya **✅ Yapıldı*
 | Biletler | `sp_BiletEkle` | `sp_BiletleriListele` | `sp_BiletGuncelle` | `sp_BiletSil` |
 
 Ek prosedürler: `sp_YoneticiGiris` (giriş), `sp_BiletSatisLoglariniListele` (bilet logları), `sp_AnaSayfaSayilari` (ana sayfa sayaçları), `sp_YaklasanEtkinlikleriGetir` (yaklaşan etkinlikler).
+
+Rapor prosedürleri (13. aşama): `sp_RaporEnCokBiletSatilanOyunlar`, `sp_RaporEtkinlikBazindaGelir`, `sp_RaporOyunOyuncuKadrosu`, `sp_RaporSalonDolulukOrani`, `sp_RaporTarihAraligindakiEtkinlikler`, `sp_RaporSeyirciBiletGecmisi`.
 
 ### 3. Trigger'lar ve Bilet Logları — ✅ Yapıldı
 
@@ -87,30 +90,18 @@ Ek prosedürler: `sp_YoneticiGiris` (giriş), `sp_BiletSatisLoglariniListele` (b
 
 ### 6. Özel Raporlama Sorguları — ✅ Yapıldı
 
-`SQL proje kodları/Özel Sorgular/` klasöründe 6 raporlama sorgusu hazırlandı:
+6 raporlama sorgusu, şartnamedeki *"query yazılmayacak, parametre olarak stored procedure seçilecek"* notuna uygun olarak `SQL proje kodları/Raporlar/` klasöründeki stored procedure'lere dönüştürüldü ve uygulamanın **Raporlar** ekranına bağlandı (bkz. 13. aşama):
 
-| Dosya | Rapor |
-|---|---|
-| `01_EnCokBiletSatilanOyunlar.sql` | En çok bilet satılan oyunlar |
-| `02_EtkinlikBazindaGelir.sql` | Etkinlik bazında bilet sayısı ve toplam gelir |
-| `03_OyunOyuncuKadroListesi.sql` | Oyun–oyuncu kadro listesi |
-| `04_SalonDolulukOrani.sql` | Salon doluluk oranı (%) |
-| `05_TarihAraligindakiEtkinlikler.sql` | Belirli tarih aralığındaki etkinlikler |
-| `06_SeyirciBiletGecmisi.sql` | Seyirci bilet geçmişi |
+| Dosya | Stored Procedure | Rapor |
+|---|---|---|
+| `01_RaporEnCokBiletSatilanOyunlar.sql` | `sp_RaporEnCokBiletSatilanOyunlar` | En çok bilet satılan oyunlar |
+| `02_RaporEtkinlikBazindaGelir.sql` | `sp_RaporEtkinlikBazindaGelir` | Etkinlik bazında bilet sayısı ve toplam gelir |
+| `03_RaporOyunOyuncuKadrosu.sql` | `sp_RaporOyunOyuncuKadrosu` | Oyun–oyuncu kadro listesi |
+| `04_RaporSalonDolulukOrani.sql` | `sp_RaporSalonDolulukOrani` | Salon doluluk oranı (%) |
+| `05_RaporTarihAraligindakiEtkinlikler.sql` | `sp_RaporTarihAraligindakiEtkinlikler` (`@BaslangicTarihi`, `@BitisTarihi`) | Tarih aralığındaki etkinlikler |
+| `06_RaporSeyirciBiletGecmisi.sql` | `sp_RaporSeyirciBiletGecmisi` (`@SeyirciID`) | Seyirci bilet geçmişi |
 
-Sorguların tamamı `PERDEARKASI` veritabanında çalıştırıldı ve dönen sonuçlar görselleştirildi (toplam **61 satır**). Her görselde sorgunun SQL kodu ve SQL Server'dan dönen gerçek sonuç tablosu yer alır.
-
-| 1. En Çok Bilet Satılan Oyunlar (13 satır) | 2. Etkinlik Bazında Gelir (15 satır) |
-|---|---|
-| ![Özel Sorgu 1](Ekran_Goruntuleri/12_ozel_sorgu_01.png) | ![Özel Sorgu 2](Ekran_Goruntuleri/13_ozel_sorgu_02.png) |
-
-| 3. Oyun–Oyuncu Kadro Listesi (19 satır) | 4. Salon Doluluk Oranı (5 satır) |
-|---|---|
-| ![Özel Sorgu 3](Ekran_Goruntuleri/14_ozel_sorgu_03.png) | ![Özel Sorgu 4](Ekran_Goruntuleri/15_ozel_sorgu_04.png) |
-
-| 5. Tarih Aralığındaki Etkinlikler (7 satır) | 6. Seyirci Bilet Geçmişi (2 satır) |
-|---|---|
-| ![Özel Sorgu 5](Ekran_Goruntuleri/16_ozel_sorgu_05.png) | ![Özel Sorgu 6](Ekran_Goruntuleri/17_ozel_sorgu_06.png) |
+Sorgu mantığı değiştirilmedi; yalnızca `CREATE OR ALTER PROCEDURE` içine alındı. Uygulama bu prosedürleri `CommandType.StoredProcedure` ile çağırır; C# tarafında satır içi SQL yoktur. Sonuçlar uygulama ekran görüntüleriyle 13. aşamada gösterilmiştir.
 
 ### 7. Demo Veriler — ✅ Yapıldı
 
@@ -182,6 +173,26 @@ Güncel veritabanı: **13 oyun, 6 salon, 19 oyuncu, 11 seyirci, 15 etkinlik, 35 
 
 ![Ana Sayfa – son hâli](Ekran_Goruntuleri/03_ana_sayfa.png)
 
+### 13. Raporlama Ekranı (6 Özel Sorgu) — ✅ Yapıldı
+
+- Ana menüye **Raporlar** butonu eklendi; `frmRaporlar` formu açılır (bkz. ana sayfa görseli).
+- Sol panelde 6 rapor listelenir; seçilen rapor anında `CommandType.StoredProcedure` ile çağrılır ve sonuçlar `DataGridView`'de gösterilir.
+- Parametreli raporlar: **5. rapor** için başlangıç/bitiş tarihi seçilir (varsayılan `01.01.2027 – 31.01.2027`); **6. rapor** için combobox'tan seyirci seçilir (`sp_SeyircileriListele` ile doldurulur).
+- Başlıklar, para birimi (`₺`), yüzde (`%`) ve tarih biçimleri Türkçe olarak biçimlendirilir; alt satırda kayıt sayısı ve saat gösterilir.
+- Doğrulama: 6 rapor da uygulama üzerinden açıldı — **13 / 15 / 19 / 5 / 7 / 3** satır listelendi; SQL hataları `VeriErisim.HataMesaji` ile Türkçe gösterilir.
+
+| 1. En Çok Bilet Satılan Oyunlar | 2. Etkinlik Bazında Bilet Sayısı ve Gelir |
+|---|---|
+| ![Rapor 1](Ekran_Goruntuleri/18_raporlar_1.png) | ![Rapor 2](Ekran_Goruntuleri/19_raporlar_2.png) |
+
+| 3. Oyun–Oyuncu Kadro Listesi | 4. Salon Doluluk Oranı |
+|---|---|
+| ![Rapor 3](Ekran_Goruntuleri/20_raporlar_3.png) | ![Rapor 4](Ekran_Goruntuleri/21_raporlar_4.png) |
+
+| 5. Tarih Aralığındaki Etkinlikler (parametreli) | 6. Seyirci Bilet Geçmişi (parametreli) |
+|---|---|
+| ![Rapor 5](Ekran_Goruntuleri/22_raporlar_5.png) | ![Rapor 6](Ekran_Goruntuleri/23_raporlar_6.png) |
+
 ## 🚀 Kurulum
 
 1. `SQL proje kodları/00_VeritabaniKurulum.sql` dosyasını SSMS'te çalıştırın (veritabanı, 8 tablo, PK/FK ilişkileri ve varsayılan yönetici hesabı oluşur).
@@ -206,14 +217,14 @@ Güncel veritabanı: **13 oyun, 6 salon, 19 oyuncu, 11 seyirci, 15 etkinlik, 35 
 ```text
 PerdeArkasi/
 ├── PerdeArkasi/                 C# Windows Forms uygulaması
-│   ├── frmGiris, Form1 (ana sayfa), frmOyunlar … frmBiletler (6 yönetim ekranı)
+│   ├── frmGiris, Form1 (ana sayfa), frmOyunlar … frmBiletler (6 yönetim ekranı), frmRaporlar (rapor ekranı)
 │   ├── VeriErisim.cs, Secenekler.cs, Tasarim.cs, Program.cs, App.config
 │   └── Properties/
 ├── SQL proje kodları/
 │   ├── 00_VeritabaniKurulum.sql, PERDEARKASI_DEMO_VERILER.sql
 │   ├── AnaSayfa/ Biletler/ Etkinlikler/ Oyuncular/ Oyunlar/ Salonlar/ Seyirciler/ Yonetici/   (stored procedure'ler)
-│   └── Trigger/ Views/ Index/ Özel Sorgular/
-├── Ekran_Goruntuleri/           17 görsel (ekran görüntüleri, veritabanı nesneleri, özel sorgu sonuçları)
+│   └── Trigger/ Views/ Index/ Özel Sorgular/ Raporlar/   (rapor stored procedure'leri)
+├── Ekran_Goruntuleri/           17 görsel (uygulama ekran görüntüleri, veritabanı nesneleri, Raporlar ekranı)
 ├── Veritabani_Diyagrami.png
 └── README.md
 ```
