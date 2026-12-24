@@ -91,7 +91,8 @@ namespace PerdeArkasi
 
                 if (dgvKayitlar.Columns.Contains("EtkinlikID"))
                 {
-                    dgvKayitlar.Columns["EtkinlikID"].Visible = false;
+                    dgvKayitlar.Columns["EtkinlikID"].HeaderText = "Etkinlik No";
+                    dgvKayitlar.Columns["EtkinlikID"].FillWeight = 55;
                 }
 
                 if (dgvKayitlar.Columns.Contains("OyunID"))

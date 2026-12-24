@@ -53,7 +53,8 @@ namespace PerdeArkasi
 
                 if (dgvKayitlar.Columns.Contains("SeyirciID"))
                 {
-                    dgvKayitlar.Columns["SeyirciID"].Visible = false;
+                    dgvKayitlar.Columns["SeyirciID"].HeaderText = "Seyirci No";
+                    dgvKayitlar.Columns["SeyirciID"].FillWeight = 55;
                 }
 
                 if (dgvKayitlar.Columns.Contains("Eposta"))

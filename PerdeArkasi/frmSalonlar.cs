@@ -53,7 +53,8 @@ namespace PerdeArkasi
 
                 if (dgvKayitlar.Columns.Contains("SalonID"))
                 {
-                    dgvKayitlar.Columns["SalonID"].Visible = false;
+                    dgvKayitlar.Columns["SalonID"].HeaderText = "Salon No";
+                    dgvKayitlar.Columns["SalonID"].FillWeight = 55;
                 }
 
                 if (dgvKayitlar.Columns.Contains("SalonAdi"))

@@ -144,6 +144,7 @@ Güncel veritabanı: **13 oyun, 6 salon, 19 oyuncu, 11 seyirci, 15 etkinlik, 35 
 - Satır seçilince alanlar otomatik dolar; silme öncesi onay istenir; zorunlu alanlar kontrol edilir.
 - SQL hataları `VeriErisim.HataMesaji` ile Türkçe ve anlaşılır mesajlara çevrilir (yabancı anahtar, tekrar eden kayıt vb.).
 - **Biletler ekranında** bilet listesinin altında trigger'ların yazdığı `BiletSatisLoglari` kayıtları ayrı grid olarak izlenir ("Logları Yenile").
+- Tüm listelerde kayıt numaraları görünür durumdadır: `Oyun No`, `Oyuncu No`, `Salon No`, `Etkinlik No`, `Seyirci No`, `Bilet No` (tutarlılık için 25.12.2026'da açıldı; bu kolonlar gridde salt okunur gösterilir, ekleme/güncelleme formunda kullanıcıdan istenmez çünkü `IDENTITY` ile SQL Server üretir).
 
 | Oyunlar | Salonlar |
 |---|---|

@@ -79,7 +79,8 @@ namespace PerdeArkasi
 
                 if (dgvKayitlar.Columns.Contains("OyuncuID"))
                 {
-                    dgvKayitlar.Columns["OyuncuID"].Visible = false;
+                    dgvKayitlar.Columns["OyuncuID"].HeaderText = "Oyuncu No";
+                    dgvKayitlar.Columns["OyuncuID"].FillWeight = 55;
                 }
 
                 if (dgvKayitlar.Columns.Contains("OyunID"))
